@@ -94,7 +94,7 @@ What this script does:
 5. Sets the project selection to the combined selection set, which now consists of the previous selection and its outline
 
 What this looks like in practice:
-TODO
+![Outline](https://gifyu.com/image/SaJzk)
 
 ### More
 Learn more about extending _DeltaScript_ [here]().
