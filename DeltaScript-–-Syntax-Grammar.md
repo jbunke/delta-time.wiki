@@ -62,114 +62,111 @@ stat
 | path args ';'
 ;
 
-return_stat: RETURN expr? SEMICOLON;
+return_stat: 'return' expr? ';';
 
 loop_stat
-: while_def body                            #WhileLoop
-| iteration_def body                        #IteratorLoop
-| for_def body                              #ForLoop
-| DO body while_def SEMICOLON               #DoWhileLoop
+: while_def body                            // while loop
+| iteration_def body                        // iterator / enhanced for loop
+| for_def body                              // for loop
+| 'do' body while_def ';'                   // do while loop
 ;
 
-iteration_def: FOR LPAREN
-declaration IN expr RPAREN;
+iteration_def: 'for(' declaration 'in' expr ')';
 
-while_def: WHILE LPAREN expr RPAREN;
+while_def: 'while(' expr ')';
 
-for_def: FOR LPAREN var_init SEMICOLON
-expr SEMICOLON assignment RPAREN;
+for_def: 'for(' var_init ';' expr ';' assignment ')';
 
-if_stat: if_def (ELSE if_def)*
-(ELSE elseBody=body)?;
+if_stat: if_def ('else' if_def)* ('else' elseBody=body)?;
 
-if_def: IF LPAREN cond=expr RPAREN body;
+if_def: 'if(' cond=expr ')' body;
 
 expr
-: LPAREN expr RPAREN                        #NestedExpression
-| col=expr HAS LPAREN elem=expr RPAREN      #ContainsExpression
-| map=expr LOOKUP LPAREN elem=expr RPAREN   #MapLookupExpression
-| map=expr KEYS LPAREN RPAREN               #MapKeysetExpression
-| c=expr op=(RED | GREEN | BLUE | ALPHA)    #ColorChannelExpression
-| ABS LPAREN expr RPAREN                    #AbsoluteExpression
-| MIN LPAREN expr RPAREN                    #MinCollectionExpression
-| MIN LPAREN a=expr COMMA b=expr RPAREN     #MinTwoArgExpression
-| MAX LPAREN expr RPAREN                    #MaxCollectionExpression
-| MAX LPAREN a=expr COMMA b=expr RPAREN     #MaxTwoArgExpression
-| CLAMP LPAREN min=expr COMMA val=expr
-  COMMA max=expr RPAREN                     #ClampExpression
-| RAND LPAREN RPAREN                        #RandomExpression
-| RAND LPAREN min=expr COMMA
-  max=expr RPAREN                           #RandomTwoArgExpression
-| PROB LPAREN expr RPAREN                   #ProbabilityExpression
-| FLIP_COIN LPAREN RPAREN                   #FlipCoinBoolExpression
-| FLIP_COIN LPAREN t=expr COMMA
-  f=expr RPAREN                             #FlipCoinArgExpression
-| FROM LPAREN expr RPAREN                   #ImageFromPathExpression
-| BLANK LPAREN width=expr
-  COMMA height=expr RPAREN                  #ImageOfBoundsExpression
-| TEX_COL_REPL LPAREN texture=expr COMMA
-  lookup=expr COMMA replace=expr RPAREN     #TextureColorReplaceExpression
-| GEN_LOOKUP LPAREN source=expr COMMA
-  vert=expr RPAREN                          #GenLookupExpression
-| img=expr SECTION LPAREN x=expr COMMA
-  y=expr COMMA w=expr COMMA h=expr RPAREN   #ImageSectionExpression
-| img=expr PIXEL LPAREN x=expr
-  COMMA y=expr RPAREN                       #ColorAtPixelExpression
-| expr op=(WIDTH | HEIGHT)                  #ImageBoundExpression
-| RGB LPAREN r=expr COMMA g=expr
-  COMMA b=expr RPAREN                       #RGBColorExpression
-| RGBA LPAREN r=expr COMMA g=expr
-  COMMA b=expr COMMA a=expr RPAREN          #RGBAColorExpression
-| string=expr AT LPAREN index=expr RPAREN   #CharAtExpression
-| string=expr SUB LPAREN beg=expr
-  COMMA end=expr RPAREN                     #SubstringExpression
-// Higher-order function call comes after natives with owners
-| func=expr CALL args                       #HOFuncCallExpression
-| op=(MINUS | NOT | SIZE) expr              #UnaryExpression
-| LPAREN type RPAREN expr                   #CastExpression
-| a=expr op=(PLUS | MINUS) b=expr           #ArithmeticBinExpression
-| a=expr op=(TIMES | DIVIDE | MOD) b=expr   #MultBinExpression
-| a=expr RAISE b=expr                       #PowerBinExpression
-| a=expr op=(EQUAL | NOT_EQUAL |
-  GT | LT | GEQ | LEQ) b=expr               #ComparisonBinExpression
-| a=expr op=(OR | AND) b=expr               #LogicBinExpression
-| cond=expr QUESTION if=expr
-  COLON else=expr                           #TernaryExpression
-| LCURLY k_v_pairs RCURLY                   #ExplicitMapExpression
-| LBRACKET expr (COMMA expr)* RBRACKET      #ExplicitArrayExpression
-| LT expr (COMMA expr)* GT                  #ExplicitListExpression
-| LCURLY expr (COMMA expr)* RCURLY          #ExplicitSetExpression
-| NEW type LBRACKET expr RBRACKET           #NewArrayExpression
-| NEW type LT GT                            #NewListExpression
-| NEW type LCURLY RCURLY                    #NewSetExpression
-| NEW LCURLY kt=type COLON vt=type RCURLY   #NewMapExpression
-| ident args                                #FunctionCallExpression
-| DEF ident                                 #HOFuncExpression
-| PATH args                                 #ExtFuncCallExpression
-| assignable                                #AssignableExpression
-| literal                                   #LiteralExpression
+: '(' expr ')'                              // nested expression
+// SCOPED NATIVE FUNCTION EXPRESSIONS
+| col=expr '.has' elem=expr ')'             // collection has element = Collection.contains() in Java (extended here for arrays)
+| map=expr '.lookup(' elem=expr ')'         #MapLookupExpression
+| map=expr '.keys()'                        #MapKeysetExpression
+| c=expr '.' op=(RED | GREEN | BLUE | ALPHA)    #ColorChannelExpression
+| img=expr '.section(' x=expr ',' y=expr ',' w=expr ',' h=expr ')' #ImageSectionExpression
+| img=expr '.pixel(' x=expr ',' y=expr ')' #ColorAtPixelExpression
+| expr '.' op=(WIDTH | HEIGHT)                  #ImageBoundExpression
+| string=expr '.at(' index=expr ')' #CharAtExpression
+| string=expr '.sub(' beg=expr ',' end=expr ')' #SubstringExpression
+// GLOBAL NATIVE FUNCTION EXPRESSIONS
+| 'abs(' expr ')' #AbsoluteExpression
+| 'min(' expr ')' #MinCollectionExpression
+| 'min(' a=expr ',' b=expr ')' #MinTwoArgExpression
+| 'max(' expr ')' #MaxCollectionExpression
+| 'max(' a=expr ',' b=expr ')'                                         #MaxTwoArgExpression
+| 'clamp(' min=expr ',' val=expr ',' max=expr ')'                      #ClampExpression
+| 'rand()'                                                             #RandomExpression
+| 'rand(' min=expr ',' max=expr ')'                                    #RandomTwoArgExpression
+| 'prob(' expr ')'                                                     #ProbabilityExpression
+| 'flip_coin()'                                                        #FlipCoinBoolExpression
+| 'flip_coin(' t=expr ',' f=expr ')'                                   #FlipCoinArgExpression
+| 'from(' expr ')'                                                     #ImageFromPathExpression
+| 'blank(' width=expr ',' height=expr ')'                              #ImageOfBoundsExpression
+| 'tex_col_repl(' texture=expr ',' lookup=expr ',' replace=expr ')'    #TextureColorReplaceExpression
+| 'gen_lookup(' source=expr ',' vert=expr ')'                          #GenLookupExpression
+| 'rgb(' r=expr ',' g=expr ',' b=expr ')'                              #RGBColorExpression
+| 'rgba(' r=expr ',' g=expr ',' b=expr ',' a=expr ')'                  #RGBAColorExpression
+// HIGHER-ORDER FUNCTION EXPRESSION
+| func=expr '.call' args                                               #HOFuncCallExpression
+// OPERATIONS
+| op=('-' | '!' | '#|') expr                                           #UnaryExpression
+| '(' type ')' expr                                                    #CastExpression
+| a=expr op=('+' | '-') b=expr                                         #ArithmeticBinExpression
+| a=expr op=('*' | '/' | '%') b=expr                                   #MultBinExpression
+| a=expr '^' b=expr                                                    #PowerBinExpression
+| a=expr op=('==' | '!=' | '>' | '<' | '>=' | '<=') b=expr             #ComparisonBinExpression
+| a=expr op=('||' | '&&') b=expr                                       #LogicBinExpression
+| cond=expr '?' if=expr ':' else=expr                                  #TernaryExpression
+// EXPLICIT DATA STRUCTURE DEFINITIONS
+| '{' k_v_pairs '}'                                                    #ExplicitMapExpression
+| '[' expr (',' expr)* ']'                                             #ExplicitArrayExpression
+| '<' expr (',' expr)* '>'                                             #ExplicitListExpression
+| '{' expr (',' expr)* '}'                                             #ExplicitSetExpression
+// NEW/EMPTY DATA STRUCTURE DEFINITIONS
+| 'new' type '[' expr ']'                                              #NewArrayExpression
+| 'new' type '<>'                                                      #NewListExpression
+| 'new' type '{}'                                                      #NewSetExpression
+| 'new{' kt=type ':' vt=type '}'                                       #NewMapExpression
+// MISCELLANEOUS
+| ident args                                                           #FunctionCallExpression
+| '::' ident                                                           #HOFuncExpression
+| path args                                                            #ExtFuncCallExpression
+| assignable                                                           #AssignableExpression
+| literal                                                              #LiteralExpression
 ;
 
-k_v_pairs: k_v_pair (COMMA k_v_pair)*;
+RED: 'red' | 'r';
+GREEN: 'green' | 'g';
+BLUE: 'blue' | 'b';
+ALPHA: 'alpha' | 'a';
+WIDTH: 'width' | 'w';
+HEIGHT: 'height' | 'h';
 
-k_v_pair: key=expr COLON val=expr;
+k_v_pairs: k_v_pair (',' k_v_pair)*;
 
-args: LPAREN (expr (COMMA expr)*)? RPAREN;
+k_v_pair: key=expr ':' val=expr;
+
+args: '(' (expr (',' expr)*)? ')';
 
 assignment
-: assignable ASSIGN expr                    #StandardAssignment
-| assignable INCREMENT                      #IncrementAssignment
-| assignable DECREMENT                      #DecrementAssignment
-| assignable ADD_ASSIGN expr                #AddAssignment
-| assignable SUB_ASSIGN expr                #SubAssignment
-| assignable MUL_ASSIGN expr                #MultAssignment
-| assignable DIV_ASSIGN expr                #DivAssignmnet
-| assignable MOD_ASSIGN expr                #ModAssignment
-| assignable AND_ASSIGN expr                #AndAssignment
-| assignable OR_ASSIGN expr                 #OrAssignment
+: assignable '=' expr                       #StandardAssignment
+| assignable '++'                           #IncrementAssignment
+| assignable '--'                           #DecrementAssignment
+| assignable '+=' expr                      #AddAssignment
+| assignable '-=' expr                      #SubAssignment
+| assignable '*=' expr                      #MultAssignment
+| assignable '/=' expr                      #DivAssignmnet
+| assignable '%=' expr                      #ModAssignment
+| assignable '&=' expr                      #AndAssignment
+| assignable '|=' expr                      #OrAssignment
 ;
 
-var_init: declaration ASSIGN expr;
+var_init: declaration '=' expr;
 
 var_def
 : declaration                               #ImplicitVarDef
@@ -178,27 +175,31 @@ var_def
 
 assignable
 : ident                                     #SimpleAssignable
-| ident LT expr GT                          #ListAssignable
-| ident LBRACKET expr RBRACKET              #ArrayAssignable
+| ident '<' expr '>'                        #ListAssignable
+| ident '[' expr ']'                        #ArrayAssignable
 ;
 
 ident: IDENTIFIER;
 
+IDENTIFIER: [_A-Za-z] [_A-Za-z0-9]*;
+
+path: '$' ident ('.' ident)*;
+
 literal
-: STRING_LIT                                #StringLiteral
-| CHAR_LIT                                  #CharLiteral
-| COL_LIT                                   #ColorLiteral
-| int_lit                                   #IntLiteral
-| FLOAT_LIT                                 #FloatLiteral
-| bool_lit                                  #BoolLiteral
+: '"' ... '"'                               // conventional string literal with support for escape chars '\n' - new line, '\\' - backslash, '\t' - tab, '\"' - double quotes and '\'' - single quotes
+| '\'' ... '\''                             // char literal in ASCII range
+| '#' CHANNEL CHANNEL CHANNEL CHANNEL?      // 6- or 8-digit hexadecimal color literal
+| DEC_LIT | HEX_LIT                         // integer literal
+| FLOAT_LIT                                 // float literal
+| 'true' | 'false'                          // boolean literal
 ;
 
-int_lit: HEX_LIT                            #Hexadecimal
-| DEC_LIT                                   #Decimal
-;
+CHANNEL: HEX_DIGIT HEX_DIGIT;
+HEX_LIT: '0x' HEX_DIGIT+;
+DEC_LIT: DIGIT+;
+FLOAT_LIT: (DIGIT+ '.' DIGIT+) | (DIGIT+ 'f');
 
-bool_lit: TRUE                              #True
-| FALSE                                     #False
-;
+DIGIT: '0'..'9';
+HEX_DIGIT: DIGIT | 'a'..'f';
 
 ```
