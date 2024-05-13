@@ -84,20 +84,20 @@ if_def: 'if(' cond=expr ')' body;
 expr
 : '(' expr ')'                              // nested expression
 // SCOPED NATIVE FUNCTION EXPRESSIONS
-| col=expr '.has' elem=expr ')'             // collection has element = Collection.contains() in Java (extended here for arrays)
-| map=expr '.lookup(' elem=expr ')'         #MapLookupExpression
-| map=expr '.keys()'                        #MapKeysetExpression
-| c=expr '.' op=(RED | GREEN | BLUE | ALPHA)    #ColorChannelExpression
-| img=expr '.section(' x=expr ',' y=expr ',' w=expr ',' h=expr ')' #ImageSectionExpression
-| img=expr '.pixel(' x=expr ',' y=expr ')' #ColorAtPixelExpression
-| expr '.' op=(WIDTH | HEIGHT)                  #ImageBoundExpression
-| string=expr '.at(' index=expr ')' #CharAtExpression
-| string=expr '.sub(' beg=expr ',' end=expr ')' #SubstringExpression
+| col=expr '.has' elem=expr ')'                                        // collection has element ≅ Collection.contains() in Java
+| map=expr '.lookup(' elem=expr ')'                                    #MapLookupExpression
+| map=expr '.keys()'                                                   #MapKeysetExpression
+| c=expr '.' op=(RED | GREEN | BLUE | ALPHA)                           #ColorChannelExpression
+| img=expr '.section(' x=expr ',' y=expr ',' w=expr ',' h=expr ')'     #ImageSectionExpression
+| img=expr '.pixel(' x=expr ',' y=expr ')'                             #ColorAtPixelExpression
+| expr '.' op=(WIDTH | HEIGHT)                                         #ImageBoundExpression
+| string=expr '.at(' index=expr ')'                                    #CharAtExpression
+| string=expr '.sub(' beg=expr ',' end=expr ')'                        #SubstringExpression
 // GLOBAL NATIVE FUNCTION EXPRESSIONS
-| 'abs(' expr ')' #AbsoluteExpression
-| 'min(' expr ')' #MinCollectionExpression
-| 'min(' a=expr ',' b=expr ')' #MinTwoArgExpression
-| 'max(' expr ')' #MaxCollectionExpression
+| 'abs(' expr ')'                                                      #AbsoluteExpression
+| 'min(' expr ')'                                                      #MinCollectionExpression
+| 'min(' a=expr ',' b=expr ')'                                         #MinTwoArgExpression
+| 'max(' expr ')'                                                      #MaxCollectionExpression
 | 'max(' a=expr ',' b=expr ')'                                         #MaxTwoArgExpression
 | 'clamp(' min=expr ',' val=expr ',' max=expr ')'                      #ClampExpression
 | 'rand()'                                                             #RandomExpression
@@ -154,36 +154,38 @@ k_v_pair: key=expr ':' val=expr;
 args: '(' (expr (',' expr)*)? ')';
 
 assignment
-: assignable '=' expr                       #StandardAssignment
-| assignable '++'                           #IncrementAssignment
-| assignable '--'                           #DecrementAssignment
-| assignable '+=' expr                      #AddAssignment
-| assignable '-=' expr                      #SubAssignment
-| assignable '*=' expr                      #MultAssignment
-| assignable '/=' expr                      #DivAssignmnet
-| assignable '%=' expr                      #ModAssignment
-| assignable '&=' expr                      #AndAssignment
-| assignable '|=' expr                      #OrAssignment
+: assignable '=' expr                       // standard assignment
+| assignable '++'                           // increment assignment (cannot be treated as expression)
+| assignable '--'                           // decrement assignment (cannot be treated as expression)
+| assignable '+=' expr                      // addition assignment
+| assignable '-=' expr                      // subtraction assignment
+| assignable '*=' expr                      // multiplication assignment
+| assignable '/=' expr                      // division assignment
+| assignable '%=' expr                      // modulo assignment
+| assignable '&=' expr                      // and assignment
+| assignable '|=' expr                      // or assignment
 ;
 
 var_init: declaration '=' expr;
 
 var_def
-: declaration                               #ImplicitVarDef
-| var_init                                  #ExplicitVarDef
+: declaration                               // variable declaration
+| var_init                                  // variable initialization
 ;
 
 assignable
-: ident                                     #SimpleAssignable
-| ident '<' expr '>'                        #ListAssignable
-| ident '[' expr ']'                        #ArrayAssignable
+: ident                                     // simple assignable
+| ident '<' expr '>'                        // list assignable
+| ident '[' expr ']'                        // array assignable
 ;
 
 ident: IDENTIFIER;
 
-IDENTIFIER: [_A-Za-z] [_A-Za-z0-9]*;
+IDENTIFIER: LEADING TRAILING*;
+LEADING: '_' | 'A'..'Z' | 'a'..'z';
+TRAILING: LEADING | '0'..'9';
 
-path: '$' ident ('.' ident)*;
+path: '$' IDENTIFIER ('.' IDENTIFIER)*;
 
 literal
 : '"' ... '"'                               // conventional string literal with support for escape chars '\n' - new line, '\\' - backslash, '\t' - tab, '\"' - double quotes and '\'' - single quotes
