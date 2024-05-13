@@ -16,6 +16,19 @@ f(params? -> return_type) {
 }
 ```
 
+### Short function names
+TODO
+
+### Collection syntax
+_DeltaScript_ supports four data structures: 1) arrays `T[]`, 2) lists `T<>`, 3) sets `T{}` and 4) maps/dictionaries `{ T key : T val }`. Each collection type is associated with a different type of bracket, which allows for briefer code to be written and for syntax to more succinctly express meaning.
+```js
+{ string : string{} } proBendingSquads = {
+    "Fire Ferrets" : { "Korra", "Mako", "Bolin" }, 
+    "White Falls Wolfbats" : { "Tahno", "Ming", "Shaozu" } 
+};
+```
+This is a valid variable declaration and initialization statement in _DeltaScript_. It is a one-liner, divided into multiple lines for the sake of readability. It defines a map of strings to sets of strings called `proBendingSquads` with two entries. The keys here are the names of the teams, and the values are sets with the names of all the teams' players.
+
 ### Example
 The following script returns a random RGB color:
 ```js
@@ -27,7 +40,13 @@ Its helper function `rc()` returns a random color channel value by calling the n
 The script also makes use of the single-expression function body shorthand syntax.
 
 ## Expressivity
-Here
+TODO
+
+### Equality and inequality operators (`==`, `!=`)
+TODO
+
+### Managing data structures
+TODO
 
 ### Example
 The following script takes an array of strings and concatenates them together as words in a sentence. An empty array will return the empty string.
@@ -67,12 +86,15 @@ The following is an example of an automation script written for [_Stipple Effect
     $set_selection(p, ol);                                                                  // 5
 }
 ```
-What this script does
+What this script does:
 1. Sets the system outline side mask to be 2 pixels in every cardinal and diagonal direction
 2. Retrieves the selection in the active project as a series of pixels
 3. Makes a 50/50 decision with the native function `flip_coin(T a, T b -> T)` to either outline the selection with the previously set system outline side mask, or to set the outline to a single outline (cardinal directions only) with a 3-pixel border
 4. Adds the outline to the selection set
 5. Sets the project selection to the combined selection set, which now consists of the previous selection and its outline
+
+What this looks like in practice:
+TODO
 
 ### More
 Learn more about extending _DeltaScript_ [here]().
