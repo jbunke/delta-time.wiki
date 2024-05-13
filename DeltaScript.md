@@ -16,9 +16,6 @@ f(params? -> return_type) {
 }
 ```
 
-### Short function names
-TODO
-
 ### Collection syntax
 _DeltaScript_ supports four data structures: 1) arrays `T[]`, 2) lists `T<>`, 3) sets `T{}` and 4) maps/dictionaries `{ T key : T val }`. Each collection type is associated with a different type of bracket, which allows for briefer code to be written and for syntax to more succinctly express meaning.
 ```js
