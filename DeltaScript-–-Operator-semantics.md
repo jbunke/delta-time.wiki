@@ -69,7 +69,15 @@ Attempting to divide by zero (`0`, `0.0`, `0f`, etc.) will trigger a divide by z
 ```js
 1) (T a, T b) -> a OP b -> bool
 ```
-TODO
+Unlike many programming languages, where the equality operator only exhibits the conventionally expected behaviour for primitive types, _DeltaScript_ allows for meaningful equality checking of all types, including data structures and functions.
+
+Two ordered collections (arrays `[]` and lists `<>`) are equal [iff](https://en.wikipedia.org/wiki/If_and_only_if) they are of the same type and contain all of the same elements at the same indices.
+
+Two sets are equal iff they contain all the same elements.
+
+Two maps / dictionaries are equal iff they contain all the same entries i.e. key-value pairs.
+
+Two function expressions are equal iff they reference the same helper function in the script.
 
 `a != b` is the complement of `a == b`, and can be thought of as `(a == b) == false`.
 
