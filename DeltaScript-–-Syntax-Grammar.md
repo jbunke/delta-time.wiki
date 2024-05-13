@@ -53,7 +53,7 @@ stat
 // SCOPED NATIVE FUNCTION STATEMENTS
 | col=expr '.add(' elem=expr (',' index=expr)? ');'                                                   // add to collection
 | col=expr '.remove(' arg=expr ');'                                                                   // remove from collection
-| map=expr '.define(' key=expr ',' val=expr ');'                                                      // define map entry = Map.put() in Java
+| map=expr '.define(' key=expr ',' val=expr ');'                                                      // define map entry = Map::put in Java
 | canvas=expr '.draw(' img=expr ',' x=expr ',' y=expr ');'                                            // draw image onto canvas
 | canvas=expr '.dot(' col=expr ',' x=expr ',' y=expr ');'                                             // set single pixel color
 | canvas=expr '.line(' col=expr ',' breadth=expr ',' x1=expr ',' y1=expr ',' x2=expr ',' y2=expr ');' // draw line
@@ -82,62 +82,62 @@ if_stat: if_def ('else' if_def)* ('else' elseBody=body)?;
 if_def: 'if(' cond=expr ')' body;
 
 expr
-: '(' expr ')'                              // nested expression
+: '(' expr ')'                                                         // nested expression
 // SCOPED NATIVE FUNCTION EXPRESSIONS
-| col=expr '.has' elem=expr ')'                                        // collection has element ≅ Collection.contains() in Java
-| map=expr '.lookup(' elem=expr ')'                                    #MapLookupExpression
-| map=expr '.keys()'                                                   #MapKeysetExpression
-| c=expr '.' op=(RED | GREEN | BLUE | ALPHA)                           #ColorChannelExpression
-| img=expr '.section(' x=expr ',' y=expr ',' w=expr ',' h=expr ')'     #ImageSectionExpression
-| img=expr '.pixel(' x=expr ',' y=expr ')'                             #ColorAtPixelExpression
-| expr '.' op=(WIDTH | HEIGHT)                                         #ImageBoundExpression
-| string=expr '.at(' index=expr ')'                                    #CharAtExpression
-| string=expr '.sub(' beg=expr ',' end=expr ')'                        #SubstringExpression
+| col=expr '.has' elem=expr ')'                                        // collection has element expression ≅ Collection::contains in Java
+| map=expr '.lookup(' elem=expr ')'                                    // map lookup expression = Map::get in Java
+| map=expr '.keys()'                                                   // map key set expression
+| c=expr '.' op=(RED | GREEN | BLUE | ALPHA)                           // color channel expression
+| img=expr '.section(' x=expr ',' y=expr ',' w=expr ',' h=expr ')'     // image section expression
+| img=expr '.pixel(' x=expr ',' y=expr ')'                             // color at pixel expression
+| expr '.' op=(WIDTH | HEIGHT)                                         // image bound expression
+| string=expr '.at(' index=expr ')'                                    // character at index expression
+| string=expr '.sub(' beg=expr ',' end=expr ')'                        // substring expression
 // GLOBAL NATIVE FUNCTION EXPRESSIONS
-| 'abs(' expr ')'                                                      #AbsoluteExpression
-| 'min(' expr ')'                                                      #MinCollectionExpression
-| 'min(' a=expr ',' b=expr ')'                                         #MinTwoArgExpression
-| 'max(' expr ')'                                                      #MaxCollectionExpression
-| 'max(' a=expr ',' b=expr ')'                                         #MaxTwoArgExpression
-| 'clamp(' min=expr ',' val=expr ',' max=expr ')'                      #ClampExpression
-| 'rand()'                                                             #RandomExpression
-| 'rand(' min=expr ',' max=expr ')'                                    #RandomTwoArgExpression
-| 'prob(' expr ')'                                                     #ProbabilityExpression
-| 'flip_coin()'                                                        #FlipCoinBoolExpression
-| 'flip_coin(' t=expr ',' f=expr ')'                                   #FlipCoinArgExpression
-| 'from(' expr ')'                                                     #ImageFromPathExpression
-| 'blank(' width=expr ',' height=expr ')'                              #ImageOfBoundsExpression
-| 'tex_col_repl(' texture=expr ',' lookup=expr ',' replace=expr ')'    #TextureColorReplaceExpression
-| 'gen_lookup(' source=expr ',' vert=expr ')'                          #GenLookupExpression
-| 'rgb(' r=expr ',' g=expr ',' b=expr ')'                              #RGBColorExpression
-| 'rgba(' r=expr ',' g=expr ',' b=expr ',' a=expr ')'                  #RGBAColorExpression
+| 'abs(' expr ')'                                                      // returns the absolute value (magnitude) of an int or float expression
+| 'min(' expr ')'                                                      // returns the minimum of a collection (array, list or set) of int or float values
+| 'min(' a=expr ',' b=expr ')'                                         // returns the minimum of two int or float values
+| 'max(' expr ')'                                                      // returns the maximum of a collection (array, list or set) of int or float values
+| 'max(' a=expr ',' b=expr ')'                                         // returns the maximum of two int or float values
+| 'clamp(' min=expr ',' val=expr ',' max=expr ')'                      // clamp(min_v, v, max_v) <=> min(max(min_v, v), max_v)
+| 'rand()'                                                             // returns a random float 0.0 <= f < 1.0
+| 'rand(' min=expr ',' max=expr ')'                                    // random range expression; min is inclusive, max is exclusive
+| 'prob(' expr ')'                                                     // probability expression - prob(p) returns true iff a random float 0.0 <= f < 1.0 is less than p
+| 'flip_coin()'                                                        // flip coin expression - flip_coin() <=> prob(0.5)
+| 'flip_coin(' t=expr ',' f=expr ')'                                   // shorthand syntax - flip_coin(a, b) <=> flip_coin() ? a : b
+| 'from(' expr ')'                                                     // image from file path expression
+| 'blank(' width=expr ',' height=expr ')'                              // new image of bounds expression
+| 'tex_col_repl(' texture=expr ',' lookup=expr ',' replace=expr ')'    // texture color replace expression
+| 'gen_lookup(' source=expr ',' vert=expr ')'                          // generate lookup texture expression
+| 'rgb(' r=expr ',' g=expr ',' b=expr ')'                              // RGB color expression
+| 'rgba(' r=expr ',' g=expr ',' b=expr ',' a=expr ')'                  // RGBA color expression
 // HIGHER-ORDER FUNCTION EXPRESSION
-| func=expr '.call' args                                               #HOFuncCallExpression
+| func=expr '.call' args                                               // higher-order function call
 // OPERATIONS
-| op=('-' | '!' | '#|') expr                                           #UnaryExpression
-| '(' type ')' expr                                                    #CastExpression
-| a=expr op=('+' | '-') b=expr                                         #ArithmeticBinExpression
-| a=expr op=('*' | '/' | '%') b=expr                                   #MultBinExpression
-| a=expr '^' b=expr                                                    #PowerBinExpression
-| a=expr op=('==' | '!=' | '>' | '<' | '>=' | '<=') b=expr             #ComparisonBinExpression
-| a=expr op=('||' | '&&') b=expr                                       #LogicBinExpression
-| cond=expr '?' if=expr ':' else=expr                                  #TernaryExpression
+| op=('-' | '!' | '#|') expr                                           // unary operation
+| '(' type ')' expr                                                    // cast expression
+| a=expr op=('+' | '-') b=expr                                         // additive operation
+| a=expr op=('*' | '/' | '%') b=expr                                   // multiplicative operation
+| a=expr '^' b=expr                                                    // exponentiation operation
+| a=expr op=('==' | '!=' | '>' | '<' | '>=' | '<=') b=expr             // comparison operation
+| a=expr op=('||' | '&&') b=expr                                       // logical binary operation
+| cond=expr '?' if=expr ':' else=expr                                  // ternary expression
 // EXPLICIT DATA STRUCTURE DEFINITIONS
-| '{' k_v_pairs '}'                                                    #ExplicitMapExpression
-| '[' expr (',' expr)* ']'                                             #ExplicitArrayExpression
-| '<' expr (',' expr)* '>'                                             #ExplicitListExpression
-| '{' expr (',' expr)* '}'                                             #ExplicitSetExpression
+| '{' k_v_pairs '}'                                                    // explicit map expression
+| '[' expr (',' expr)* ']'                                             // explicit array expression
+| '<' expr (',' expr)* '>'                                             // explicit list expression
+| '{' expr (',' expr)* '}'                                             // explicit set expression
 // NEW/EMPTY DATA STRUCTURE DEFINITIONS
-| 'new' type '[' expr ']'                                              #NewArrayExpression
-| 'new' type '<>'                                                      #NewListExpression
-| 'new' type '{}'                                                      #NewSetExpression
-| 'new{' kt=type ':' vt=type '}'                                       #NewMapExpression
+| 'new' type '[' expr ']'                                              // new array expression
+| 'new' type '<>'                                                      // new list expression
+| 'new' type '{}'                                                      // new set expression
+| 'new{' kt=type ':' vt=type '}'                                       // new map expression
 // MISCELLANEOUS
-| ident args                                                           #FunctionCallExpression
-| '::' ident                                                           #HOFuncExpression
-| path args                                                            #ExtFuncCallExpression
-| assignable                                                           #AssignableExpression
-| literal                                                              #LiteralExpression
+| ident args                                                           // function call expression
+| '::' ident                                                           // higher-order function reference
+| path args                                                            // extension function call expression
+| assignable                                                           // assignable expression
+| literal                                                              // literal expression
 ;
 
 RED: 'red' | 'r';
