@@ -53,7 +53,7 @@ The following script takes an array of strings and concatenates them together as
 This script notably makes use of the `#|` (length/size) operator. This unary operator takes as an operand any string, set `{}`, list `<>` or array `[]` expression, and returns its length or size.
 
 ## Extensibility
-The _DeltaScript_ parser and interpreter facilitate three types of extensions: 1) **types**, 2) **function statements**, and 3) **function expressions**.
+The _DeltaScript_ parser and interpreter facilitate three types of extensions: 1) **types**, 2) **function call statements**, and 3) **function call expressions**.
 
 ### Example
 The following is an example of an automation script written for [_Stipple Effect_](https://github.com/jbunke/stipple-effect), my pixel art editor. _Stipple Effect_ is built on _Delta Time_ and uses its own extension dialect of _DeltaScript_ to allow for user scripting. The dialect defines the types `project` and `layer`, has numerous native function extensions (calls beginning with `$`).
