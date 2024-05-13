@@ -27,7 +27,7 @@ _DeltaScript_ supports four data structures: 1) arrays `T[]`, 2) lists `T<>`, 3)
     "White Falls Wolfbats" : { "Tahno", "Ming", "Shaozu" } 
 };
 ```
-This is a valid variable declaration and initialization statement in _DeltaScript_. It is a one-liner, divided into multiple lines for the sake of readability. It defines a map of strings to sets of strings called `proBendingSquads` with two entries. The keys here are the names of the teams, and the values are sets with the names of all the teams' players.
+This is a valid variable declaration and initialization statement in _DeltaScript_. It is a one-liner, divided into multiple lines for the sake of readability. It defines a map/dictionary that maps strings to sets of strings called `proBendingSquads` with two entries. The keys here are the names of the teams, and the values are sets with the names of all the teams' players.
 
 ### Example
 The following script returns a random RGB color:
