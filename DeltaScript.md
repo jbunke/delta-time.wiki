@@ -102,5 +102,5 @@ Learn more about extending _DeltaScript_ [here]().
 
 ## More on _DeltaScript_
 
-* [Language Specification](https://github.com/jbunke/delta-time/wiki/DeltaScript-%E2%80%93-Language-Specification)
+* [Language Specification](https://github.com/jbunke/delta-time/wiki/DeltaScript-%E2%80%93-Language-specification)
 * [Examples]()
