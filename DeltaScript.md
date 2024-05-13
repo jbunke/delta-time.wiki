@@ -83,7 +83,7 @@ The following is an example of an automation script written for [_Stipple Effect
     for (~ int[] coord in ol)
         sel.add(coord);                                                                     // 4
     
-    $set_selection(p, ol);                                                                  // 5
+    $set_selection(p, sel);                                                                 // 5
 }
 ```
 What this script does:
