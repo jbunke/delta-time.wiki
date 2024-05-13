@@ -1,6 +1,6 @@
 _DeltaScript_ is an original interpreted scripting language designed to be used in _Delta Time_ applications. Scripts are very concise: they consist of a nameless head function that acts as the entry point for script execution and optional named helper functions. I designed _DeltaScript_ with three principles and priorities in mind: 1) **ease of use**, 2) **expressivity**, and 3) **extensibility**.
 
-## Ease of use
+## Ease of use and expressivity
 It is no secret that I am a big advocate of Java. _Delta Time_ is a Java framework, after all. However, it is even less of a secret that Java is an extremely verbose language, and that boilerplate is par for the course. That is tolerable to certain developers in certain contexts, but I believe that writing scripts for in-application use should be a sleek, streamlined process that encourages rapid iteration and does not kill momentum. Thus, I wanted users writing _DeltaScript_ to be able to accomplish a lot by writing very little code, and ensuring that code is still readable and type-safe. Here are some measures I took to achieve that goal.
 
 ### Syntactical shorthands and shortcuts
@@ -26,7 +26,7 @@ _DeltaScript_ supports four data structures: 1) arrays `T[]`, 2) lists `T<>`, 3)
 ```
 This is a valid variable declaration and initialization statement in _DeltaScript_. It is a one-liner, divided into multiple lines for the sake of readability. It defines a map/dictionary that maps strings to sets of strings called `proBendingSquads` with two entries. The keys here are the names of the teams, and the values are sets with the names of all the teams' players.
 
-### Example
+### Examples
 The following script returns a random RGB color:
 ```js
 (-> color) -> rgb(rc(), rc(), rc())
@@ -36,16 +36,6 @@ Its helper function `rc()` returns a random color channel value by calling the n
 
 The script also makes use of the single-expression function body shorthand syntax.
 
-## Expressivity
-TODO
-
-### Equality and inequality operators (`==`, `!=`)
-TODO
-
-### Managing data structures
-TODO
-
-### Example
 The following script takes an array of strings and concatenates them together as words in a sentence. An empty array will return the empty string.
 ```js
 (~ string[] words -> string) {
