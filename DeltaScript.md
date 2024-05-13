@@ -1,12 +1,10 @@
-_DeltaScript_ is an original scripting language designed to be used in _Delta Time_ applications. Scripts are very concise: they consist of a nameless head function that acts as the entry point for script execution and optional named helper functions. I designed _DeltaScript_ with three principles and priorities in mind: 1) **ease of use**, 2) **expressivity**, and 3) **extensibility**.
+_DeltaScript_ is an original interpreted scripting language designed to be used in _Delta Time_ applications. Scripts are very concise: they consist of a nameless head function that acts as the entry point for script execution and optional named helper functions. I designed _DeltaScript_ with three principles and priorities in mind: 1) **ease of use**, 2) **expressivity**, and 3) **extensibility**.
 
 ## Ease of use
-
 It is no secret that I am a big advocate of Java. _Delta Time_ is a Java framework, after all. However, it is even less of a secret that Java is an extremely verbose language, and that boilerplate is par for the course. That is tolerable to certain developers in certain contexts, but I believe that writing scripts for in-application use should be a sleek, streamlined process that encourages rapid iteration and does not kill momentum. Thus, I wanted users writing _DeltaScript_ to be able to accomplish a lot by writing very little code, and ensuring that code is still readable and type-safe. Here are some measures I took to achieve that goal.
 
 ### Syntactical shorthands and shortcuts
-
-Like Java, variables in _DeltaScript_ can be declared as `final` if they are immutable. To make this more concise, users can type `~` instead of the `final` keyword; these are treated the same way by the compiler.
+Like Java, variables in _DeltaScript_ can be declared as `final` if they are immutable. To make this more concise, users can type `~` instead of the `final` keyword; these are treated the same way by the interpreter.
 
 Similarly, functions that return a value and consist of a single return statement can be written in a single line. The following functions are equivalent: 
 ```js
@@ -29,11 +27,9 @@ Its helper function `rc()` returns a random color channel value by calling the n
 The script also makes use of the single-expression function body shorthand syntax.
 
 ## Expressivity
-
 Here
 
 ### Example
-
 The following script takes an array of strings and concatenates them together as words in a sentence. An empty array will return the empty string.
 ```js
 (~ string[] words -> string) {
@@ -48,14 +44,12 @@ The following script takes an array of strings and concatenates them together as
     return sentence;
 }
 ```
-This script notably makes use of the `#|` (length/size) operator. This unary operator takes as an operand any string, set `{}`, list `<>`, or array `[]` expression and returns its length or size.
+This script notably makes use of the `#|` (length/size) operator. This unary operator takes as an operand any string, set `{}`, list `<>` or array `[]` expression, and returns its length or size.
 
 ## Extensibility
-
 The _DeltaScript_ parser and interpreter facilitate three types of extensions: 1) **types**, 2) **function statements**, and 3) **function expressions**.
 
 ### Example
-
 The following is an example of an automation script written for [_Stipple Effect_](https://github.com/jbunke/stipple-effect), my pixel art editor. _Stipple Effect_ is built on _Delta Time_ and uses its own extension dialect of _DeltaScript_ to allow for user scripting. The dialect defines the types `project` and `layer`, has numerous native function extensions (calls beginning with `$`).
 
 ```js
@@ -81,7 +75,6 @@ What this script does
 5. Sets the project selection to the combined selection set, which now consists of the previous selection and its outline
 
 ### More
-
 Learn more about extending _DeltaScript_ [here]().
 
 ## More on _DeltaScript_
