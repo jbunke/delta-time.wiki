@@ -193,3 +193,145 @@ Like properties, scoped functions are called on expressions of certain types. Th
 Global functions take the form `func(args)`, where `func` is the name of the global function and `args` are its arguments.
 
 ### Define color from RGB values - `rgb()`
+```js
+1) here
+```
+**Behaviour:**
+
+1. here
+
+**Constraints:**
+
+1. here
+
+### Define color from RGBA values - `rgba()`
+```js
+1) here
+```
+**Behaviour:**
+
+1. here
+
+**Constraints:**
+
+1. here
+
+### Absolute value / magnitude - `abs()`
+```js
+1) here
+```
+**Behaviour:**
+
+1. here
+
+**Constraints:**
+
+1. here
+
+### Minimum and maximum - `min()`, `max()`
+```js
+1) here
+```
+**Behaviour:**
+
+1. here
+
+**Constraints:**
+
+1. here
+
+### Clamp / bounding - `clamp()`
+```js
+1) here
+```
+**Behaviour:**
+
+1. here
+
+**Constraints:**
+
+1. here
+
+### Random - `rand()`
+```js
+1) here
+```
+**Behaviour:**
+
+1. here
+
+**Constraints:**
+
+1. here
+
+### Probability - `prob()`
+```js
+1) here
+```
+**Behaviour:**
+
+1. here
+
+**Constraints:**
+
+1. here
+
+### Flip coin i.e. 50% probability - `flip_coin()`
+```js
+1) here
+```
+**Behaviour:**
+
+1. here
+
+**Constraints:**
+
+1. here
+
+### Image from file path - `from()`
+```js
+1) here
+```
+**Behaviour:**
+
+1. here
+
+**Constraints:**
+
+1. here
+
+### Blank image of set bounds - `blank()`
+```js
+1) here
+```
+**Behaviour:**
+
+1. here
+
+**Constraints:**
+
+1. here
+
+### Texture color replace - `tex_col_repl()`
+```js
+1) here
+```
+**Behaviour:**
+
+1. here
+
+**Constraints:**
+
+1. here
+
+### Generate lookup texture - `gen_lookup()`
+```js
+1) here
+```
+**Behaviour:**
+
+1. here
+
+**Constraints:**
+
+1. here
