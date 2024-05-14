@@ -123,7 +123,7 @@ here
 
 ### Get set of map / dictionary keys - `scope.keys()`
 ```js
-({T:U} scope).keys()
+({T:U} scope).keys() -> T{}
 ```
 **Behaviour:**
 
