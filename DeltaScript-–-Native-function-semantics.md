@@ -34,67 +34,67 @@ Like properties, scoped functions are called on expressions of certain types. Th
 
 ### Remove from collection - `scope.remove()`
 ```js
-1) (T<> scope).remove(int i);
+(T<> scope).remove(int i);
 ```
 **Behaviour:**
 
-1. The element in the list `scope` at index `i` will be removed from the list.
+The element in the list `scope` at index `i` will be removed from the list.
 
 **Constraints:**
 
-1. `i >= 0 && i < scope.size()`
+`i >= 0 && i < scope.size()`
 
 ### Define map / dictionary entry - `scope.define()`
 ```js
-1) ({T:U} scope).define(T k, U v);
+({T:U} scope).define(T k, U v);
 ```
 **Behaviour:**
 
-1. A new mapping is created in the map `scope` that maps the key `k` to `v`. If an entry with the same key already existed, its value is overridden with `v`.
+A new mapping is created in the map `scope` that maps the key `k` to `v`. If an entry with the same key already existed, its value is overridden with `v`.
 
 ### Draw image on canvas - `scope.draw()`
 ```js
-1) (image scope).draw(image img, int x, int y);
+(image scope).draw(image img, int x, int y);
 ```
 **Behaviour:**
 
-1. Draws the image `img` onto the image `scope` with the top-left corner of `img` at the coordinate `x`,`y`.
+Draws the image `img` onto the image `scope` with the top-left corner of `img` at the coordinate `x`,`y`.
 
 ### Set single pixel - `scope.dot()`
 ```js
-1) (image scope).dot(color c, int x, int y);
+(image scope).dot(color c, int x, int y);
 ```
 **Behaviour:**
 
-1. here
+here
 
 **Constraints:**
 
-1. here
+here
 
 ### Draw line - `scope.line()`
 ```js
-1) (image scope).line(color c, float breadth, int x1, int y1, int x2, int y2);
+(image scope).line(color c, float breadth, int x1, int y1, int x2, int y2);
 ```
 **Behaviour:**
 
-1. here
+here
 
 **Constraints:**
 
-1. here
+here
 
 ### Fill rectangle - `scope.fill()`
 ```js
-1) (image scope).fill(color c, int x, int y, int width, int height);
+(image scope).fill(color c, int x, int y, int width, int height);
 ```
 **Behaviour:**
 
-1. here
+here
 
 **Constraints:**
 
-1. here
+here
 
 ### Data structure contains element - `scope.has()`
 ```js
@@ -111,110 +111,106 @@ Like properties, scoped functions are called on expressions of certain types. Th
 
 ### Look up in map / dictionary - `scope.lookup()`
 ```js
-1) ({T:U} scope).lookup(T key) -> U
+({T:U} scope).lookup(T key) -> U
 ```
 **Behaviour:**
 
-1. here
+here
 
 **Constraints:**
 
-1. here
+here
 
 ### Get set of map / dictionary keys - `scope.keys()`
 ```js
-1) ({T:U} scope).keys()
+({T:U} scope).keys()
 ```
 **Behaviour:**
 
-1. here
+here
 
 ### Image subsection - `scope.section()`
 ```js
-1) (image scope).section(int x, int y, int width, int height) -> image
+(image scope).section(int x, int y, int width, int height) -> image
 ```
 **Behaviour:**
 
-1. here
+here
 
 **Constraints:**
 
-1. here
+here
 
 ### Get color at pixel coordinate - `scope.pixel()`
 ```js
-1) (image scope).pixel(int x, int y) -> color
+(image scope).pixel(int x, int y) -> color
 ```
 **Behaviour:**
 
-1. here
+here
 
 **Constraints:**
 
-1. here
+here
 
 ### Character at index - `scope.at()`
 ```js
-1) (string scope).at(int i) -> char
+(string scope).at(int i) -> char
 ```
 **Behaviour:**
 
-1. here
+here
 
 **Constraints:**
 
-1. here
+here
 
 ### Substring - `scope.sub()`
 ```js
-1) (string scope).sub(int beg, int endEx) -> string
+(string scope).sub(int beg, int endEx) -> string
 ```
 **Behaviour:**
 
-1. here
+here
 
 **Constraints:**
 
-1. here
+here
 
 ## Global functions
 Global functions take the form `func(args)`, where `func` is the name of the global function and `args` are its arguments.
 
 ### Define color from RGB values - `rgb()`
 ```js
-1) rgb(int r, int g, int b) -> color
+rgb(int r, int g, int b) -> color
 ```
 **Behaviour:**
 
-1. here
+here
 
 **Constraints:**
 
-1. here
+here
 
 ### Define color from RGBA values - `rgba()`
 ```js
-1) rgba(int r, int g, int b, int a) -> color
+rgba(int r, int g, int b, int a) -> color
 ```
 **Behaviour:**
 
-1. here
+here
 
 **Constraints:**
 
-1. here
+here
 
 ### Absolute value / magnitude - `abs()`
 ```js
-1) abs(N num) -> N
+abs(N num) -> N
 ```
 **Behaviour:**
 
-1. here
-
-**Constraints:**
-
-1. here
+here
 
 ### Minimum and maximum - `min()`, `max()`
 ```js
@@ -230,11 +226,11 @@ Global functions take the form `func(args)`, where `func` is the name of the glo
 
 ### Clamp / bounding - `clamp()`
 ```js
-1) clamp(N min, N v, N max) -> N
+clamp(N min, N v, N max) -> N
 ```
 **Behaviour:**
 
-1. if `v` < `min`, `clamp()` returns `min`. If `v` > `max`, `clamp()` returns `max`. Otherwise, `clamp()` returns `v`.
+if `v` < `min`, `clamp()` returns `min`. If `v` > `max`, `clamp()` returns `max`. Otherwise, `clamp()` returns `v`.
 
 ### Random - `rand()`
 ```js
@@ -248,73 +244,65 @@ Global functions take the form `func(args)`, where `func` is the name of the glo
 
 ### Probability - `prob()`
 ```js
-1) prob(float p) -> bool
+prob(float p) -> bool
 ```
 **Behaviour:**
 
-1. here
+here
 
 **Constraints:**
 
-1. here
+here
 
 ### Flip coin i.e. 50% probability - `flip_coin()`
 ```js
 1) flip_coin() -> bool
-2. flip_coin(T t, T f) -> T
+2) flip_coin(T t, T f) -> T
 ```
 **Behaviour:**
-
-1. here
-
-**Constraints:**
 
 1. here
 
 ### Image from file path - `from()`
 ```js
-1) from(string path) -> image
+from(string path) -> image
 ```
 **Behaviour:**
 
-1. here
+here
 
 **Constraints:**
 
-1. here
+`path` must be a valid absolute file path that corresponds with a static raster image file format (PNG, JPEG, etc.)
 
 ### Blank image of set bounds - `blank()`
 ```js
-1) blank(int width, int height) -> image
+blank(int width, int height) -> image
 ```
 **Behaviour:**
 
-1. here
+here
 
 **Constraints:**
 
-1. here
+`width > 0 && height > 0`
 
 ### Texture color replace - `tex_col_repl()`
 ```js
-1) tex_col_repl(image texture, image lookup, image replace) -> image
+tex_col_repl(image texture, image lookup, image replace) -> image
 ```
 **Behaviour:**
 
-1. Returns an `image` of the same dimensions as `texture` that consists of `texture`'s non-transparent pixels having had their color replaced. Every non-transparent pixel in `lookup` should have a unique color. Every pixel color in `texture` should then map to a pixel coordinate in `lookup`. `replace` should be of the same dimensions as `lookup`. Thus, the color replacement in `texture` first finds the coordinate of the color that has been detected in `lookup`, and samples the color at that same coordinate in `replace` for the replacement.
+Returns an `image` of the same dimensions as `texture` that consists of `texture`'s non-transparent pixels having had their color replaced. Every non-transparent pixel in `lookup` should have a unique color. Every pixel color in `texture` should then map to a pixel coordinate in `lookup`. `replace` should be of the same dimensions as `lookup`. Thus, the color replacement in `texture` first finds the coordinate of the color that has been detected in `lookup`, and samples the color at that same coordinate in `replace` for the replacement. You can find the replacement algorithm [here](https://github.com/jbunke/delta-time/blob/master/sprite/src/com/jordanbunke/delta_time/sprite/TextureColorReplace.java).
 
 **Constraints:**
 
-1. here
+`lookup.width == replace.width && lookup.height == replace.height`
 
 ### Generate lookup texture - `gen_lookup()`
 ```js
-1) here
+gen_lookup(image texture, bool vertical) -> image
 ```
 **Behaviour:**
 
-1. here
-
-**Constraints:**
-
-1. here
+here. You can find the lookup generation algorithm [here](https://github.com/jbunke/delta-time/blob/master/sprite/src/com/jordanbunke/delta_time/sprite/TextureColorReplace.java).
