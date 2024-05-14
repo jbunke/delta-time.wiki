@@ -226,7 +226,7 @@ Global functions take the form `func(args)`, where `func` is the name of the glo
 1. `min()` returns the minimum of `a` and `b`.
 2. `min()` returns the minimum i.e. lowest signed numerical element in the collection
 
-`max` follows via analogy.
+`max()` follows via analogy.
 
 ### Clamp / bounding - `clamp()`
 ```js
@@ -248,7 +248,7 @@ Global functions take the form `func(args)`, where `func` is the name of the glo
 
 ### Probability - `prob()`
 ```js
-1) here
+1) prob(float p) -> bool
 ```
 **Behaviour:**
 
@@ -260,7 +260,8 @@ Global functions take the form `func(args)`, where `func` is the name of the glo
 
 ### Flip coin i.e. 50% probability - `flip_coin()`
 ```js
-1) here
+1) flip_coin() -> bool
+2. flip_coin(T t, T f) -> T
 ```
 **Behaviour:**
 
@@ -272,7 +273,7 @@ Global functions take the form `func(args)`, where `func` is the name of the glo
 
 ### Image from file path - `from()`
 ```js
-1) here
+1) from(string path) -> image
 ```
 **Behaviour:**
 
@@ -284,7 +285,7 @@ Global functions take the form `func(args)`, where `func` is the name of the glo
 
 ### Blank image of set bounds - `blank()`
 ```js
-1) here
+1) blank(int width, int height) -> image
 ```
 **Behaviour:**
 
@@ -296,11 +297,11 @@ Global functions take the form `func(args)`, where `func` is the name of the glo
 
 ### Texture color replace - `tex_col_repl()`
 ```js
-1) here
+1) tex_col_repl(image texture, image lookup, image replace) -> image
 ```
 **Behaviour:**
 
-1. here
+1. Returns an `image` of the same dimensions as `texture` that consists of `texture`'s non-transparent pixels having had their color replaced. Every non-transparent pixel in `lookup` should have a unique color. Every pixel color in `texture` should then map to a pixel coordinate in `lookup`. `replace` should be of the same dimensions as `lookup`. Thus, the color replacement in `texture` first finds the coordinate of the color that has been detected in `lookup`, and samples the color at that same coordinate in `replace` for the replacement.
 
 **Constraints:**
 
