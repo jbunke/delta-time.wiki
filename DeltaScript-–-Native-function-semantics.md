@@ -1,9 +1,9 @@
 ### Type signatures
 ```c#
-(type "scope").property_name -> type                                                          // property
-(type "scope").func_name(type(s) and ID(s) of valid arguments) -> return type                 // scoped function; has return value
-(type "scope").func_name(type(s) and ID(s) of valid arguments);                               // scoped function; void return
-func_name(type(s) and ID(s) of valid arguments) -> return type                                // global function; has return value
+(type "scope").property_name -> type                                                 // property
+(type "scope").func_name(type(s) and ID(s) of valid arguments) -> return type        // scoped function; has return value
+(type "scope").func_name(type(s) and ID(s) of valid arguments);                      // scoped function; void return
+func_name(type(s) and ID(s) of valid arguments) -> return type                       // global function; has return value
 ```
 ### Wildcards
 * `T` and `U` represents a wildcard / generic type. The use of `U` is for cases where `T` has already been used and `U` is a stand-in for a type that must not necessarily be the same as `T`. Repeated use of `T`, as in `scope.add()`, means that each instance of `T` must be the same type.
@@ -20,8 +20,8 @@ Like properties, scoped functions are called on expressions of certain types. Th
 
 ### Add to collection -`scope.add()`
 ```js
-1) (T<> scope).add(T element, int i);                        // add element to list at index i
-2) (D<T> scope).add(T element);                              // generic add element to collection
+1) (T<> scope).add(T element, int i);                // add element to list at index i
+2) (D<T> scope).add(T element);                      // generic add element to collection
 ```
 **Behaviour:**
 
@@ -98,8 +98,8 @@ Like properties, scoped functions are called on expressions of certain types. Th
 
 ### Data structure contains element - `scope.has()`
 ```js
-1) (C<T> scope).has(T element) -> bool             // collection contains element
-2) ({T:U} scope).has(T key) -> bool                // map contains key
+1) (C<T> scope).has(T element) -> bool               // collection contains element
+2) ({T:U} scope).has(T key) -> bool                  // map contains key
 ```
 **Behaviour:**
 
@@ -123,19 +123,15 @@ Like properties, scoped functions are called on expressions of certain types. Th
 
 ### Get set of map / dictionary keys - `scope.keys()`
 ```js
-1) here
+1) ({T:U} scope).keys()
 ```
 **Behaviour:**
 
 1. here
 
-**Constraints:**
-
-1. here
-
 ### Image subsection - `scope.section()`
 ```js
-1) here
+1) (image scope).section(int x, int y, int width, int height) -> image
 ```
 **Behaviour:**
 
@@ -147,7 +143,7 @@ Like properties, scoped functions are called on expressions of certain types. Th
 
 ### Get color at pixel coordinate - `scope.pixel()`
 ```js
-1) here
+1) (image scope).pixel(int x, int y) -> color
 ```
 **Behaviour:**
 
@@ -159,7 +155,7 @@ Like properties, scoped functions are called on expressions of certain types. Th
 
 ### Character at index - `scope.at()`
 ```js
-1) here
+1) (string scope).at(int i) -> char
 ```
 **Behaviour:**
 
@@ -171,7 +167,7 @@ Like properties, scoped functions are called on expressions of certain types. Th
 
 ### Substring - `scope.sub()`
 ```js
-1) here
+1) (string scope).sub(int beg, int endEx) -> string
 ```
 **Behaviour:**
 
@@ -186,7 +182,7 @@ Global functions take the form `func(args)`, where `func` is the name of the glo
 
 ### Define color from RGB values - `rgb()`
 ```js
-1) here
+1) rgb(int r, int g, int b) -> color
 ```
 **Behaviour:**
 
@@ -198,7 +194,7 @@ Global functions take the form `func(args)`, where `func` is the name of the glo
 
 ### Define color from RGBA values - `rgba()`
 ```js
-1) here
+1) rgba(int r, int g, int b, int a) -> color
 ```
 **Behaviour:**
 
@@ -210,7 +206,7 @@ Global functions take the form `func(args)`, where `func` is the name of the glo
 
 ### Absolute value / magnitude - `abs()`
 ```js
-1) here
+1) abs(N num) -> N
 ```
 **Behaviour:**
 
@@ -222,39 +218,33 @@ Global functions take the form `func(args)`, where `func` is the name of the glo
 
 ### Minimum and maximum - `min()`, `max()`
 ```js
-1) here
+1) min(N a, N b) -> N                                // minimum of two numbers
+2) min(C<N> collection) -> N                         // minimum of collection
 ```
 **Behaviour:**
 
-1. here
+1. `min()` returns the minimum of `a` and `b`.
+2. `min()` returns the minimum i.e. lowest signed numerical element in the collection
 
-**Constraints:**
-
-1. here
+`max` follows via analogy.
 
 ### Clamp / bounding - `clamp()`
 ```js
-1) here
+1) clamp(N min, N v, N max) -> N
 ```
 **Behaviour:**
 
-1. here
-
-**Constraints:**
-
-1. here
+1. if `v` < `min`, `clamp()` returns `min`. If `v` > `max`, `clamp()` returns `max`. Otherwise, `clamp()` returns `v`.
 
 ### Random - `rand()`
 ```js
-1) here
+1) rand() -> float
+2) rand(N min, N maxEx) -> N
 ```
 **Behaviour:**
 
-1. here
-
-**Constraints:**
-
-1. here
+1. Returns a random floating-point number `0.0 <= r < 1.0`
+2. Returns a random value ranging from `min` (inclusive) to `maxEx` (exclusive). For example `rand(2, 6)` can return `2`, `3`, `4` or `5`.
 
 ### Probability - `prob()`
 ```js
