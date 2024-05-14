@@ -85,7 +85,7 @@ What this looks like in practice:
 ![Outline](https://s12.gifyu.com/images/SaJzk.gif)
 
 ### More
-Learn more about extending _DeltaScript_ [here]().
+Learn more about extending _DeltaScript_ [here](https://github.com/jbunke/delta-time/wiki/Extending-DeltaScript).
 
 ## More on _DeltaScript_
 
