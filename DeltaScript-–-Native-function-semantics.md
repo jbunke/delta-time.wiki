@@ -4,7 +4,6 @@
 (type "scope").func_name(type(s) and ID(s) of valid arguments) -> return type                 // scoped function; has return value
 (type "scope").func_name(type(s) and ID(s) of valid arguments);                               // scoped function; void return
 func_name(type(s) and ID(s) of valid arguments) -> return type                                // global function; has return value
-func_name(type(s) and ID(s) of valid arguments);                                              // global function; void return
 ```
 ### Wildcards
 * `T` and `U` represents a wildcard / generic type. The use of `U` is for cases where `T` has already been used and `U` is a stand-in for a type that must not necessarily be the same as `T`. Repeated use of `T`, as in `scope.add()`, means that each instance of `T` must be the same type.
@@ -35,43 +34,35 @@ Like properties, scoped functions are called on expressions of certain types. Th
 
 ### Remove from collection - `scope.remove()`
 ```js
-1) here
+1) (T<> scope).remove(int i);
 ```
 **Behaviour:**
 
-1. here
+1. The element in the list `scope` at index `i` will be removed from the list.
 
 **Constraints:**
 
-1. here
+1. `i >= 0 && i < scope.size()`
 
 ### Define map / dictionary entry - `scope.define()`
 ```js
-1) here
+1) ({T:U} scope).define(T k, U v);
 ```
 **Behaviour:**
 
-1. here
-
-**Constraints:**
-
-1. here
+1. A new mapping is created in the map `scope` that maps the key `k` to `v`. If an entry with the same key already existed, its value is overridden with `v`.
 
 ### Draw image on canvas - `scope.draw()`
 ```js
-1) here
+1) (image scope).draw(image img, int x, int y);
 ```
 **Behaviour:**
 
-1. here
-
-**Constraints:**
-
-1. here
+1. Draws the image `img` onto the image `scope` with the top-left corner of `img` at the coordinate `x`,`y`.
 
 ### Set single pixel - `scope.dot()`
 ```js
-1) here
+1) (image scope).dot(color c, int x, int y);
 ```
 **Behaviour:**
 
@@ -83,7 +74,7 @@ Like properties, scoped functions are called on expressions of certain types. Th
 
 ### Draw line - `scope.line()`
 ```js
-1) here
+1) (image scope).line(color c, float breadth, int x1, int y1, int x2, int y2);
 ```
 **Behaviour:**
 
@@ -95,7 +86,7 @@ Like properties, scoped functions are called on expressions of certain types. Th
 
 ### Fill rectangle - `scope.fill()`
 ```js
-1) here
+1) (image scope).fill(color c, int x, int y, int width, int height);
 ```
 **Behaviour:**
 
@@ -105,9 +96,10 @@ Like properties, scoped functions are called on expressions of certain types. Th
 
 1. here
 
-### Collection has element - `scope.has()`
+### Data structure contains element - `scope.has()`
 ```js
-1) here
+1) (C<T> scope).has(T element) -> bool             // collection contains element
+2) ({T:U} scope).has(T key) -> bool                // map contains key
 ```
 **Behaviour:**
 
@@ -119,7 +111,7 @@ Like properties, scoped functions are called on expressions of certain types. Th
 
 ### Look up in map / dictionary - `scope.lookup()`
 ```js
-1) here
+1) ({T:U} scope).lookup(T key) -> U
 ```
 **Behaviour:**
 
