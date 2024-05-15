@@ -13,7 +13,33 @@ func_name(type(s) and ID(s) of valid arguments) -> return type                  
   * `D<T>` represents a DYNAMIC collection type that can grow and shrink; so the same scope as `C<T>` but excluding arrays (`T[]`)
 
 ## Properties
-Here
+Properties are considered inherent, immutable qualities of their scopes. This is reflected in the syntax by not being followed by opening and closing parentheses, as would be the case for functions with no arguments.
+
+### RGBA color channel - `scope.red`, `scope.green`, `scope.blue`, `scope.alpha`, `scope.r`, `scope.g`, `scope.b`, `scope.a`
+```js
+(color scope).red -> int
+```
+**Behaviour:**
+
+Returns the 8-bit value of the R, G, B or A channel of the color `scope`. This value will range from 0 to 255.
+
+**Notes:**
+
+* The one-letter variants are merely syntactical shorthand equivalents of the full property names and can be used interchangeably
+* `scope.red` is used in the type signature as an example, but all RGBA color channels follow the same syntax and semantics
+
+### Image bounds - `scope.width`, `scope.height`, `scope.w`, `scope.h`
+```js
+(image scope).width -> int
+```
+**Behaviour:**
+
+Returns the width or height of the image `scope` in pixels.
+
+**Notes:**
+
+* The one-letter variants are merely syntactical shorthand equivalents of the full property names and can be used interchangeably
+* `scope.width` is used in the type signature as an example, but `scope.height` follows the same syntax and semantics
 
 ## Scoped functions
 Like properties, scoped functions are called on expressions of certain types. They take the form `scope.func(args)`, where `scope` is the expression they are called on, `func` is the name of the scoped function, and `args` are its arguments.
@@ -66,11 +92,11 @@ Draws the image `img` onto the image `scope` with the top-left corner of `img` a
 ```
 **Behaviour:**
 
-here
+TODO
 
 **Constraints:**
 
-here
+TODO
 
 ### Draw line - `scope.line()`
 ```js
@@ -78,11 +104,11 @@ here
 ```
 **Behaviour:**
 
-here
+TODO
 
 **Constraints:**
 
-here
+TODO
 
 ### Fill rectangle - `scope.fill()`
 ```js
@@ -90,11 +116,11 @@ here
 ```
 **Behaviour:**
 
-here
+TODO
 
 **Constraints:**
 
-here
+TODO
 
 ### Data structure contains element - `scope.has()`
 ```js
@@ -103,11 +129,7 @@ here
 ```
 **Behaviour:**
 
-1. here
-
-**Constraints:**
-
-1. here
+1. TODO
 
 ### Look up in map / dictionary - `scope.lookup()`
 ```js
@@ -115,11 +137,11 @@ here
 ```
 **Behaviour:**
 
-here
+TODO
 
 **Constraints:**
 
-here
+`scope.has(key)`
 
 ### Get set of map / dictionary keys - `scope.keys()`
 ```js
@@ -127,7 +149,7 @@ here
 ```
 **Behaviour:**
 
-here
+TODO
 
 ### Image subsection - `scope.section()`
 ```js
@@ -135,11 +157,11 @@ here
 ```
 **Behaviour:**
 
-here
+TODO
 
 **Constraints:**
 
-here
+TODO
 
 ### Get color at pixel coordinate - `scope.pixel()`
 ```js
@@ -147,11 +169,11 @@ here
 ```
 **Behaviour:**
 
-here
+TODO
 
 **Constraints:**
 
-here
+TODO
 
 ### Character at index - `scope.at()`
 ```js
@@ -159,11 +181,11 @@ here
 ```
 **Behaviour:**
 
-here
+TODO
 
 **Constraints:**
 
-here
+TODO
 
 ### Substring - `scope.sub()`
 ```js
@@ -171,11 +193,11 @@ here
 ```
 **Behaviour:**
 
-here
+TODO
 
 **Constraints:**
 
-here
+TODO
 
 ## Global functions
 Global functions take the form `func(args)`, where `func` is the name of the global function and `args` are its arguments.
@@ -186,11 +208,11 @@ rgb(int r, int g, int b) -> color
 ```
 **Behaviour:**
 
-here
+TODO
 
 **Constraints:**
 
-here
+TODO
 
 ### Define color from RGBA values - `rgba()`
 ```js
@@ -198,11 +220,11 @@ rgba(int r, int g, int b, int a) -> color
 ```
 **Behaviour:**
 
-here
+TODO
 
 **Constraints:**
 
-here
+TODO
 
 ### Absolute value / magnitude - `abs()`
 ```js
@@ -210,7 +232,7 @@ abs(N num) -> N
 ```
 **Behaviour:**
 
-here
+TODO
 
 ### Minimum and maximum - `min()`, `max()`
 ```js
@@ -248,11 +270,11 @@ prob(float p) -> bool
 ```
 **Behaviour:**
 
-here
+TODO
 
 **Constraints:**
 
-here
+TODO
 
 ### Flip coin i.e. 50% probability - `flip_coin()`
 ```js
@@ -261,7 +283,7 @@ here
 ```
 **Behaviour:**
 
-1. here
+1. TODO
 
 ### Image from file path - `from()`
 ```js
@@ -269,7 +291,7 @@ from(string path) -> image
 ```
 **Behaviour:**
 
-here
+TODO
 
 **Constraints:**
 
@@ -281,7 +303,7 @@ blank(int width, int height) -> image
 ```
 **Behaviour:**
 
-here
+TODO
 
 **Constraints:**
 
@@ -305,4 +327,4 @@ gen_lookup(image texture, bool vertical) -> image
 ```
 **Behaviour:**
 
-here. You can find the lookup generation algorithm [here](https://github.com/jbunke/delta-time/blob/master/sprite/src/com/jordanbunke/delta_time/sprite/TextureColorReplace.java).
+TODO. You can find the lookup generation algorithm [here](https://github.com/jbunke/delta-time/blob/master/sprite/src/com/jordanbunke/delta_time/sprite/TextureColorReplace.java).
