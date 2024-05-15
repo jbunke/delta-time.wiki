@@ -2,9 +2,9 @@ Type signatures of operations will be expressed as follows:
 ```
 type(s) and alias(es) of valid operands -> operation -> evaluation/result type
 ```
-`T` and `U` represents a wildcard / generic type. The use of `U` is for cases where `T` has already been used and `U` is a stand-in for a type that must not necessarily be the same as `T`. Repeated use of `T`, as in the ternary operator, means that each instance of `T` must be the same type.
-
-`N` represents a numeric type i.e. either `int` or `float`.
+### Wildcards
+* `T` and `U` represents a wildcard / generic type. The use of `U` is for cases where `T` has already been used and `U` is a stand-in for a type that must not necessarily be the same as `T`. Repeated use of `T`, as in the ternary operator, means that each instance of `T` must be the same type.
+* `N` represents a numeric type i.e. either `int` or `float`
 
 ## Unary operators
 Unary operators accept a single operand. Unary operation expressions take the form `op a`, where `op` is the operator and `a` is an expression of a valid type.
@@ -18,7 +18,7 @@ Unary operators accept a single operand. Unary operation expressions take the fo
 
 ### Logical negation - `!a`
 ```js
-1) bool a -> !a -> bool
+bool a -> !a -> bool
 ```
 [Behaviour](https://en.wikipedia.org/wiki/Negation)
 
@@ -61,13 +61,13 @@ Attempting to divide or mod by zero (`0`, `0.0`, `0f`, etc.) will trigger a divi
 
 ### Exponentiation operator - `a ^ b`
 ```js
-1) (N a, N b) -> a - b -> float
+(N a, N b) -> a - b -> float
 ```
 [Behaviour](https://en.wikipedia.org/wiki/Exponentiation)
 
 ### Equality operators - `a == b`, `a != b`
 ```js
-1) (T a, T b) -> a OP b -> bool
+(T a, T b) -> a OP b -> bool
 ```
 Unlike many programming languages, where the equality operator only exhibits the conventionally expected behaviour for primitive types, _DeltaScript_ allows for meaningful equality checking of all types, including data structures and functions.
 
@@ -83,13 +83,13 @@ Two function expressions are equal iff they reference the same helper function i
 
 ### Comparison operators - `a > b`, `a >= b`, `a < b`, `a <= b`
 ```js
-1) (N a, N b) -> a OP b -> bool
+(N a, N b) -> a OP b -> bool
 ```
 [Behaviour](https://en.wikipedia.org/wiki/Inequality_(mathematics))
 
 ### Logical operators - `a && b`, `a || b`
 ```js
-1) (bool a, bool b) -> a OP b -> bool
+(bool a, bool b) -> a OP b -> bool
 ```
 [AND (`&&`)](https://en.wikipedia.org/wiki/Logical_conjunction)
 
@@ -107,6 +107,6 @@ The same semantics and type constraints apply to these shorthand notation equiva
 
 ## Ternary conditional operator - `cond ? t : f`
 ```js
-1) (bool cond, T t, T f) -> cond ? t : f -> T
+(bool cond, T t, T f) -> cond ? t : f -> T
 ```
 [Behaviour](https://en.wikipedia.org/wiki/Ternary_conditional_operator)
