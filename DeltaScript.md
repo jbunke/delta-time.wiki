@@ -76,7 +76,7 @@ The following is an example of an automation script written for [_Stipple Effect
 What this script does:
 1. Sets the system outline side mask to be 2 pixels in every cardinal and diagonal direction
 2. Retrieves the selection in the active project as a series of pixels
-3. Makes a 50/50 decision with the native function `flip_coin(T t, T f) -> T` to either outline the selection with the previously set system outline side mask, or to set the outline to a single outline (cardinal directions only) with a 3-pixel border
+3. Makes a 50/50 decision with the native function `flip_coin(T heads, T tails) -> T` to either outline the selection with the previously set system outline side mask, or to set the outline to a single outline (cardinal directions only) with a 3-pixel border
 4. Adds the outline to the selection set
 5. Sets the project selection to the combined selection set, which now consists of the previous selection and its outline
 
