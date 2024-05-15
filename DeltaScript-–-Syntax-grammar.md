@@ -4,6 +4,9 @@ There are three production rule component suffixes to be aware of:
 * `a?` - signifies an optional rule component (`a` can occur 0 or 1 times)
 * `a+` - signifies a repeatable rule component (`a` can occur x times, where x > 0)
 * `a*` - signifies an optional, repeatable rule component (`a` can occur x times, where x >= 0)
+
+Let us use `head_rule` as an example. `head_rule` is the rule with the largest scope that the entire script file must comply with. A valid script consists of a nameless head function and an optional number of helper functions. This is represented in the rule as `signature func_body helper*`, where `signature` is the type signature of the head function, `func_body` is the function body of the head function, and `helper*` are any potential helper functions in the script.
+
 ```antlr
 head_rule: signature func_body helper*;
 
