@@ -10,8 +10,8 @@ These are the type production rules from [the syntax grammar](https://github.com
 ```antlr
 type
 : 'bool'                                    // boolean type
-| 'int'                                     // signed 32-bit int type
-| 'float'                                   // float type - actually represented as a double-precision float internally
+| 'int'                                     // int type
+| 'float'                                   // float type
 | 'char'                                    // character type
 | 'string'                                  // string type
 | 'image'                                   // image type
@@ -33,17 +33,15 @@ These are the abridged statement production rules from the syntax grammar:
 
 ```antlr
 stat
-: loop_stat                                 // loop statement
-| if_stat                                   // if statement
-| var_def ';'                               // variable definition statement
-| assignment ';'                            // assignment statement
-| return_stat                               // return statement
-// SCOPED NATIVE FUNCTION STATEMENTS
-| col=expr '.add(' elem=expr (',' index=expr)? ');'                                                   // add to collection
+: loop_stat                                                                         // loop statement
+| if_stat                                                                           // if statement
+| var_def ';'                                                                       // variable definition statement
+| assignment ';'                                                                    // assignment statement
+| return_stat                                                                       // return statement
+| col=expr '.add(' elem=expr (',' index=expr)? ');'                                 // add to collection
 // ... skipped for the sake of brevity
-| canvas=expr '.fill(' col=expr ',' x=expr ',' y=expr ',' w=expr ',' h=expr ');'                      // fill rectangle
-// EXTENSION FUNCTION STATEMENTS
-| path args ';'
+| canvas=expr '.fill(' col=expr ',' x=expr ',' y=expr ',' w=expr ',' h=expr ');'    // fill rectangle
+| path args ';'                                                                     // EXTENSION FUNCTION CALL STATEMENT
 ;
 
 path: '$' IDENTIFIER ('.' IDENTIFIER)*;
@@ -58,7 +56,41 @@ The key rule here is `path args ';'`. Any statement of this form will be treated
 These are the abridged expression production rules from the syntax grammar:
 
 ```antlr
-
+expr
+: '(' expr ')'                                                         // nested expression
+// SCOPED NATIVE FUNCTION EXPRESSIONS
+| col=expr '.has' elem=expr ')'                                        // collection has element expression
+// ... skipped
+| string=expr '.sub(' beg=expr ',' end=expr ')'                        // substring expression
+// GLOBAL NATIVE FUNCTION EXPRESSIONS
+| 'abs(' expr ')'                                                      // returns the absolute value (magnitude) of an int or float expression
+// ... skipped
+| 'rgba(' r=expr ',' g=expr ',' b=expr ',' a=expr ')'                  // RGBA color expression
+// HIGHER-ORDER FUNCTION EXPRESSION
+| func=expr '.call' args                                               // higher-order function call
+// OPERATIONS
+| op=('-' | '!' | '#|') expr                                           // unary operation
+| '(' type ')' expr                                                    // cast expression
+| a=expr op=('+' | '-') b=expr                                         // additive operation
+// ... skipped
+| cond=expr '?' if=expr ':' else=expr                                  // ternary expression
+// EXPLICIT DATA STRUCTURE DEFINITIONS
+| '{' k_v_pairs '}'                                                    // explicit map expression
+| '[' expr (',' expr)* ']'                                             // explicit array expression
+| '<' expr (',' expr)* '>'                                             // explicit list expression
+| '{' expr (',' expr)* '}'                                             // explicit set expression
+// NEW/EMPTY DATA STRUCTURE DEFINITIONS
+| 'new' type '[' expr ']'                                              // new array expression
+| 'new' type '<>'                                                      // new list expression
+| 'new' type '{}'                                                      // new set expression
+| 'new{' kt=type ':' vt=type '}'                                       // new map expression
+// MISCELLANEOUS
+| ident args                                                           // function call expression
+| '::' ident                                                           // higher-order function reference
+| path args                                                            // EXTENSION FUNCTION CALL EXPRESSION
+| assignable                                                           // assignable expression
+| literal                                                              // literal expression
+;
 ```
 
 Here
