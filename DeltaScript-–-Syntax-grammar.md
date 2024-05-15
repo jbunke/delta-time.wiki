@@ -2,8 +2,8 @@ The following is a [grammar](https://en.wikipedia.org/wiki/Formal_grammar) that 
 
 There are three production rule component suffixes to be aware of:
 * `a?` - signifies an optional rule component (`a` can occur 0 or 1 times)
-* `a+` - signifies a repeatable rule component (`a` can occur x times where x > 0)
-* `a*` - signifies an optional, repeatable rule component (`a` can occur x times where x >= 0)
+* `a+` - signifies a repeatable rule component (`a` can occur x times, where x > 0)
+* `a*` - signifies an optional, repeatable rule component (`a` can occur x times, where x >= 0)
 ```antlr
 head_rule: signature func_body helper*;
 
