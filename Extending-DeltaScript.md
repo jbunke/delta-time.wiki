@@ -100,7 +100,7 @@ expr
 Any statement of the form `path args` will be treated by the parser as an extension function call expression.
 
 ## Example: _Stipple Effect_
-[_Stipple Effect_]() is a pixel art editor built on top of Delta Time. It uses [its own extension dialect]() of _DeltaScript_ as its scripting language. The dialect extends the base language by adding the `project` and `layer` types, as well as by adding numerous native function bindings such as `$get_projects() -> project[]` or `$set_frame_content(layer l, int frame_index, image content);`.
+[_Stipple Effect_](https://github.com/jbunke/stipple-effect) is a pixel art editor built on top of Delta Time. It uses [its own extension dialect](https://github.com/jbunke/stipple-effect/wiki/Scripting-API) of _DeltaScript_ as its scripting language. The dialect extends the base language by adding the `project` and `layer` types, as well as by adding numerous native function bindings such as `$get_projects() -> project[]` or `$set_frame_content(layer l, int frame_index, image content);`.
 
 ### Implementation overview
 
