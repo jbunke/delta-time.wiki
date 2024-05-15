@@ -121,16 +121,16 @@ If you are defining new types, you must...
 
 The following classes from the Stipple Effect codebase are fundamental to the language extension and illustrate best practices:
 
-* [SEScriptVisitor](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/scripting/SEScriptVisitor.java) - maps the extension parser rules to valid nodes in the [syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree)
-* [SENodeDelegator](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/scripting/util/SENodeDelegator.java) - disambiguates the correct type node, expression node, or statement node to send the arguments to based on the function name and number of arguments
-* [SEExtStatementNode](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/scripting/ext_ast_nodes/statement/SEExtStatementNode.java) - abstract class that concrete extension statement nodes extend
-* [SEExtExpressionNode](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/scripting/ext_ast_nodes/expression/SEExtExpressionNode.java) - abstract class that concrete extension expression nodes extend
+* [`SEScriptVisitor`](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/scripting/SEScriptVisitor.java) - maps the extension parser rules to valid nodes in the [syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree)
+* [`SENodeDelegator`](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/scripting/util/SENodeDelegator.java) - disambiguates the correct type node, expression node, or statement node to send the arguments to based on the function name and number of arguments
+* [`SEExtStatementNode`](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/scripting/ext_ast_nodes/statement/SEExtStatementNode.java) - abstract class that concrete extension statement nodes extend
+* [`SEExtExpressionNode`](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/scripting/ext_ast_nodes/expression/SEExtExpressionNode.java) - abstract class that concrete extension expression nodes extend
 
 And for examples of concrete extension implementations:
 
-* Type: [ProjectTypeNode](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/scripting/ext_ast_nodes/type/ProjectTypeNode.java)
-* Statement: [PadNode](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/scripting/ext_ast_nodes/statement/PadNode.java)
-* Expression: [HSVNode](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/scripting/ext_ast_nodes/expression/HSVNode.java)
+* Type: [`ProjectTypeNode`](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/scripting/ext_ast_nodes/type/ProjectTypeNode.java)
+* Statement: [`PadNode`](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/scripting/ext_ast_nodes/statement/PadNode.java)
+* Expression: [`HSVNode`](https://github.com/jbunke/stipple-effect/blob/master/src/com/jordanbunke/stipple_effect/scripting/ext_ast_nodes/expression/HSVNode.java)
 
 ### Parser visitor showcase
 
