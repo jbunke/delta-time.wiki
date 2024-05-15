@@ -44,12 +44,16 @@ stat
 | path args ';'                                                                     // EXTENSION FUNCTION CALL STATEMENT
 ;
 
+// included for context:
 path: '$' IDENTIFIER ('.' IDENTIFIER)*;
-
 args: '(' (expr (',' expr)*)? ')';
 ```
 
 The key rule here is `path args ';'`. Any statement of this form will be treated by the parser as an extension function call statement.
+
+Examples:
+* `$my_extension_func(1.0, "test");` - Here, `path` is `$my_extension_func` and `args` is `(1.0, "test")`.
+* `$try.this();` - Here, `path` is `$try.this` and `args` is `()`.
 
 ### 3. Extension native function call expressions
 
@@ -93,7 +97,7 @@ expr
 ;
 ```
 
-Here
+Any statement of the form `path args` will be treated by the parser as an extension function call expression.
 
 ## Example: _Stipple Effect_
 [_Stipple Effect_]() is a pixel art editor built on top of Delta Time. It uses [its own extension dialect]() of _DeltaScript_ as its scripting language. The dialect extends the base language by adding the `project` and `layer` types, as well as by adding numerous native function bindings such as `$get_projects() -> project[]` or `$set_frame_content(layer l, int frame_index, image content);`.
