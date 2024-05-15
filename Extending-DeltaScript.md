@@ -23,6 +23,12 @@ type
 | '(' (type (',' type)*)? '->' ret=type ')' // function type
 | ident                                     // EXTENSION TYPE
 ;
+
+// included for context:
+ident: IDENTIFIER;
+IDENTIFIER: LEADING TRAILING*;
+LEADING: '_' | 'A'..'Z' | 'a'..'z';
+TRAILING: LEADING | '0'..'9';
 ```
 
 A simple `ident` that was not any of the core base types (`bool`, `color`, etc.) will be treated by the parser as an extension type if it occurs in a place in the code where the parser expects there to be a type, such as in a declaration.
