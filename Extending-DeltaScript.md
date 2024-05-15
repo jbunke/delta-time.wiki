@@ -1,11 +1,11 @@
 _DeltaScript_ was designed to be easily extensible in three ways: 1) **adding additional base types**, 2) **defining additional native void functions** and 3) **defining additional native functions that return values**.
 
 ## Extension parser rules
-Here
+The [_DeltaScript_ syntax grammar](https://github.com/jbunke/delta-time/wiki/DeltaScript-%E2%80%93-Syntax-grammar) makes provisions for extensions in the rules for `type`, `stat` (statement) and `expr` (expression). These correspond to the three extension cases highlighted above.
 
 ### 1. Extension types
 
-These are the type production rules from [the syntax grammar](https://github.com/jbunke/delta-time/wiki/DeltaScript-%E2%80%93-Syntax-grammar):
+These are the type production rules from the syntax grammar:
 
 ```antlr
 type
@@ -97,7 +97,7 @@ expr
 ;
 ```
 
-Any statement of the form `path args` will be treated by the parser as an extension function call expression.
+Any statement of the form `path args` will be treated by the parser as an extension function call expression. This rule is identical to the extension statement rule with the exception of the inclusion of a trailing semicolon for statements.
 
 ## Example: _Stipple Effect_
 [_Stipple Effect_](https://github.com/jbunke/stipple-effect) is a pixel art editor built on top of Delta Time. It uses [its own extension dialect](https://github.com/jbunke/stipple-effect/wiki/Scripting-API) of _DeltaScript_ as its scripting language. The dialect extends the base language by adding the `project` and `layer` types, as well as by adding numerous native function bindings such as `$get_projects() -> project[]` or `$set_frame_content(layer l, int frame_index, image content);`.
