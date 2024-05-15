@@ -2,6 +2,7 @@
 
 ## Contents
 * [DeltaScript](https://github.com/jbunke/delta-time/wiki/DeltaScript)
+  * [Getting started](https://github.com/jbunke/delta-time/wiki/DeltaScript-%E2%80%93-Getting-started)
   * [Language specification](https://github.com/jbunke/delta-time/wiki/DeltaScript-%E2%80%93-Language-specification)
     * [Syntax grammar](https://github.com/jbunke/delta-time/wiki/DeltaScript-%E2%80%93-Syntax-grammar)
     * [Keywords](https://github.com/jbunke/delta-time/wiki/DeltaScript-%E2%80%93-Keywords)
