@@ -63,7 +63,7 @@ expr
 // ... skipped
 | string=expr '.sub(' beg=expr ',' end=expr ')'                        // substring expression
 // GLOBAL NATIVE FUNCTION EXPRESSIONS
-| 'abs(' expr ')'                                                      // returns the absolute value (magnitude) of an int or float expression
+| 'abs(' expr ')'                                                      // returns the absolute value
 // ... skipped
 | 'rgba(' r=expr ',' g=expr ',' b=expr ',' a=expr ')'                  // RGBA color expression
 // HIGHER-ORDER FUNCTION EXPRESSION
