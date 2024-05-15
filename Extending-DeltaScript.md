@@ -99,6 +99,21 @@ expr
 
 Any statement of the form `path args` will be treated by the parser as an extension function call expression. This rule is identical to the extension statement rule with the exception of the inclusion of a trailing semicolon for statements.
 
+## Extension checklist
+
+In order to extend _DeltaScript_, you must...
+* Extend [`ScriptVisitor`](https://github.com/jbunke/delta-time/blob/master/script/src/com/jordanbunke/delta_time/scripting/util/ScriptVisitor.java)
+  * Override `visitExtensionType()` if you are implementing extension types
+  * Override `visitExtFuncCallExpression()` if you are implementing extension native function call expressions
+  * Override `visitExtFuncCallStatement()` if you are implementing extension native function call statements
+* define corresponding [`ASTNode`](https://github.com/jbunke/delta-time/blob/master/script/src/com/jordanbunke/delta_time/scripting/ast/nodes/ASTNode.java) subclasses for extensions
+  * define new subclasses of [`TypeNode`](https://github.com/jbunke/delta-time/blob/master/script/src/com/jordanbunke/delta_time/scripting/ast/nodes/types/TypeNode.java) for any extension types
+  * define new subclasses of [`ExpressionNode`](https://github.com/jbunke/delta-time/blob/master/script/src/com/jordanbunke/delta_time/scripting/ast/nodes/expression/ExpressionNode.java) for any extension native function call expressions
+  * define new subclasses of [`StatementNode`](https://github.com/jbunke/delta-time/blob/master/script/src/com/jordanbunke/delta_time/scripting/ast/nodes/statement/StatementNode.java) for any extension native function call statements
+
+If you are defining new types, you must...
+* add the Java classes that correspond to the extension types to the accepted base types via [`TypeCompatibility.addBaseType(Class)`](https://github.com/jbunke/delta-time/blob/master/script/src/com/jordanbunke/delta_time/scripting/util/TypeCompatibility.java) ONCE during execution before any scripts are run
+
 ## Example: _Stipple Effect_
 [_Stipple Effect_](https://github.com/jbunke/stipple-effect) is a pixel art editor built on top of Delta Time. It uses [its own extension dialect](https://github.com/jbunke/stipple-effect/wiki/Scripting-API) of _DeltaScript_ as its scripting language. The dialect extends the base language by adding the `project` and `layer` types, as well as by adding numerous native function bindings such as `$get_projects() -> project[]` or `$set_frame_content(layer l, int frame_index, image content);`.
 
