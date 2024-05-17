@@ -10,5 +10,5 @@
     * [Native function semantics](https://github.com/jbunke/delta-time/wiki/DeltaScript-%E2%80%93-Native-function-semantics)
     * [Control flow](https://github.com/jbunke/delta-time/wiki/DeltaScript-%E2%80%93-Control-flow)
     * [Helper functions](https://github.com/jbunke/delta-time/wiki/DeltaScript-%E2%80%93-Helper-functions)
-  * [Examples](https://github.com/jbunke/delta-time/wiki/DeltaScript-%E2%80%93-Examples)
+  * [Examples](https://github.com/jbunke/deltascript-examples)
   * [Extending DeltaScript](https://github.com/jbunke/delta-time/wiki/Extending-DeltaScript)
