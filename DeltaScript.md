@@ -91,4 +91,4 @@ Learn more about extending _DeltaScript_ [here](https://github.com/jbunke/delta-
 
 * [Getting started](https://github.com/jbunke/delta-time/wiki/DeltaScript-%E2%80%93-Getting-started)
 * [Language specification](https://github.com/jbunke/delta-time/wiki/DeltaScript-%E2%80%93-Language-specification)
-* [Examples](https://github.com/jbunke/delta-time/wiki/DeltaScript-%E2%80%93-Examples)
+* [Examples](https://github.com/jbunke/deltascript-examples)
