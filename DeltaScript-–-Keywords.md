@@ -39,4 +39,4 @@ This is a list of all of the keywords in _DeltaScript_ and their uses.
 
 * `final` / `~` - declaration prefix to mark a variable as immutable
 * `new` - keyword to instantiate empty data structures
-* `.call` - call a higher-order function that is stored as an expression to the left of `.call`
+* `.call` - call a function pointer that is represented by an expression to the left of `.call`

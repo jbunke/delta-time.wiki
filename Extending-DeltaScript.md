@@ -69,15 +69,15 @@ These are the abridged expression production rules from the syntax grammar:
 expr
 : '(' expr ')'                                                         // nested expression
 // SCOPED NATIVE FUNCTION EXPRESSIONS
-| col=expr '.has' elem=expr ')'                                        // collection has element expression
+| col=expr '.has(' elem=expr ')'                                        // collection has element expression
 // ... skipped
 | string=expr '.sub(' beg=expr ',' end=expr ')'                        // substring expression
 // GLOBAL NATIVE FUNCTION EXPRESSIONS
 | 'abs(' expr ')'                                                      // returns the absolute value
 // ... skipped
 | 'rgba(' r=expr ',' g=expr ',' b=expr ',' a=expr ')'                  // RGBA color expression
-// HIGHER-ORDER FUNCTION EXPRESSION
-| func=expr '.call' args                                               // higher-order function call
+// FUNCTION POINTER CALL EXPRESSION
+| func=expr '.call' args                                               // function pointer call
 // OPERATIONS
 | op=('-' | '!' | '#|') expr                                           // unary operation
 | '(' type ')' expr                                                    // cast expression
@@ -96,7 +96,7 @@ expr
 | 'new{' kt=type ':' vt=type '}'                                       // new map expression
 // MISCELLANEOUS
 | ident args                                                           // function call expression
-| '::' ident                                                           // higher-order function reference
+| '::' ident                                                           // function reference
 | path args                                                            // EXTENSION FUNCTION CALL EXPRESSION
 | assignable                                                           // assignable expression
 | literal                                                              // literal expression

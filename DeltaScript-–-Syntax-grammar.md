@@ -114,8 +114,8 @@ expr
 | 'gen_lookup(' source=expr ',' vert=expr ')'                          // generate lookup texture expression
 | 'rgb(' r=expr ',' g=expr ',' b=expr ')'                              // RGB color expression
 | 'rgba(' r=expr ',' g=expr ',' b=expr ',' a=expr ')'                  // RGBA color expression
-// HIGHER-ORDER FUNCTION EXPRESSION
-| func=expr '.call' args                                               // higher-order function call
+// FUNCTION POINTER CALL EXPRESSION
+| func=expr '.call' args                                               // function pointer call
 // OPERATIONS
 | op=('-' | '!' | '#|') expr                                           // unary operation
 | '(' type ')' expr                                                    // cast expression
@@ -137,7 +137,7 @@ expr
 | 'new{' kt=type ':' vt=type '}'                                       // new map expression
 // MISCELLANEOUS
 | ident args                                                           // function call expression
-| '::' ident                                                           // higher-order function reference
+| '::' ident                                                           // function reference
 | path args                                                            // extension function call expression
 | assignable                                                           // assignable expression
 | literal                                                              // literal expression

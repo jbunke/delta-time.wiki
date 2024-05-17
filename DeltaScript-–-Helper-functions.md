@@ -8,7 +8,7 @@ TODO
 TODO
 
 ## Helper functions as expressions
-### Function references
+### Function pointers
 TODO
 
 ### Function types
@@ -18,5 +18,5 @@ TODO
 ### Direct calls
 TODO
 
-### Calling helper function expressions
+### Calling helper functions from function pointers
 TODO
