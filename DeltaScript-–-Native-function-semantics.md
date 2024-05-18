@@ -62,7 +62,7 @@ Like properties, scoped functions are called on expressions of certain types. Th
 
 **Constraints:**
 
-1. `i >= 0 && i <= scope.size()`
+1. `i >= 0 && i <= #|scope`
 
 ### Remove from collection - `scope.remove()`
 ```js
@@ -72,7 +72,7 @@ The element in the list `scope` at index `i` will be removed from the list.
 
 **Constraints:**
 
-`i >= 0 && i < scope.size()`
+`i >= 0 && i < #|scope`
 
 ### Define map / dictionary entry - `scope.define()`
 ```js
