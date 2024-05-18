@@ -3,12 +3,18 @@ This is a list of all of the keywords in _DeltaScript_ and their uses.
 ### Control flow
 
 * `if` - precedes a condition in an if statement
-* `else` - 1) marks the beginning of an `else if` branch in an if statement, 2) precedes the body of an `else` branch at the end of an if statement
+* `else`
+  1. marks the beginning of an `else if` branch in an if statement
+  2. precedes the body of an `else` branch at the end of an if statement
 * `while` - precedes the loop condition in a while loop or a do while loop
 * `do` - precedes the loop body in a do while loop
-* `for` - marks the start of 1) a for loop or 2) an enhanced for loop i.e. an iterator loop
+* `for` - marks the start of...
+  1. a for loop
+  2. an enhanced for loop i.e. an iterator loop
 * `in` - separates the element declaration and the collection in an enhanced for loop
-* `return` - 1) precedes an expression to be evaluated and returned as the result of a function, or 2) marks the exit point of a function that returns nothing
+* `return`
+  1. precedes an expression to be evaluated and returned as the result of a function
+  2. marks the exit point of a function that returns nothing
 
 ### Type
 

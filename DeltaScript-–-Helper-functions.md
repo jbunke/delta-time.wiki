@@ -44,9 +44,10 @@ helperC(image img) {
 Note that `helperA()` and `helperB()` are written in the single expression function shorthand, but could equally be defined with complex function bodies consisting of a single `return` statement. `helperC()` however, while consisting of a single statement, is not solely comprised of a **`return` statement**, so the shorthand syntax cannot be used.
 
 ## Helper functions as expressions
-We will refer to the following helper function in subsequent examples:
+We will refer to the following helper functions in subsequent examples:
 ```js
-reverse(string s -> s) {
+// a function that reverses a string
+reverse(string s -> string) {
     string reversed = "";
 
     for (~ char c in s)
@@ -54,6 +55,17 @@ reverse(string s -> s) {
 
     return reversed;
 }
+
+// a function returns the first and last character of a string
+first_and_last(string s -> string) {
+    if (#|s <= 2)
+        return s;
+
+    return s.at(0) + s.at(#|s - 1);
+}
+
+// a function that returns its parameter without modifying it
+identity(string s -> string) -> s
 ```
 ### Function references and function pointers
 A function pointer can be created by appending a helper function name to the function reference operator `::`.
@@ -74,9 +86,9 @@ Function types can be combined with data structure types. For example, it is pos
 ```js
 () {
     // ...
-    (string -> string)<> stringFuncs = < ::reverse, ::some_other_s_to_s_func >;
+    (string -> string)<> stringFuncs = < ::reverse, ::first_and_last >;
 
-    stringFuncs.add(::yet_another_s_to_s_func);
+    stringFuncs.add(::identity);
 
     for (~ (string -> string) stringFunc in stringFuncs) {
         // do something
@@ -99,16 +111,16 @@ Example:
 ```
 
 ### Calling helper functions from function pointers
-There is a special [scoped native function]() `.call()` which can be called on expressions that are of some function type (i.e. expressions that evaluate to function pointers - usually variables housing function pointers). A function pointer call also requires the supply of any arguments that the function associated with the function pointer being called takes as parameters.
+There is a special scoped function `.call()` which can be called on expressions that are of some function type (i.e. expressions that evaluate to function pointers - usually variables housing function pointers). A function pointer call also requires the supply of any arguments that the function associated with the function pointer being called takes as parameters.
 
 Revisiting the example from the **Function types** section:
 
 ```js
 () {
     // ...
-    (string -> string)<> stringFuncs = < ::reverse, ::some_other_s_to_s_func >;
+    (string -> string)<> stringFuncs = < ::reverse, ::first_and_last >;
 
-    stringFuncs.add(::yet_another_s_to_s_func);
+    stringFuncs.add(::identity);
 
     for (~ (string -> string) stringFunc in stringFuncs) {
         // function pointer call
@@ -121,7 +133,8 @@ Revisiting the example from the **Function types** section:
 Further example:
 
 ```js
-// This script takes as a parameter a function that takes two integers and returns an integer, and itself returns an integer.
+/* This script takes as a parameter a pointer to a function that takes
+   two integers and returns an integer, and itself returns an integer. */
 ((int, int -> int) binary_operator -> int) {
     ~ int operandA = rand(0, 10);
     ~ int operandB = rand(0, 10);
