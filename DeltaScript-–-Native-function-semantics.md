@@ -22,7 +22,7 @@ func_name(type(s) and ID(s) of valid arguments) -> return type
   * `D<T>` represents a **dynamic** collection type that can grow and shrink; so the same scope as `C<T>` but excluding arrays (`T[]`)
 
 ## Properties
-Properties are considered inherent, immutable qualities of their scopes. This is reflected in the syntax by not being followed by opening and closing parentheses, as would be the case for functions with no arguments.
+Properties are considered inherent, immutable attributes of their scopes. This is reflected in the syntax by not being followed by opening and closing parentheses, as would be the case for functions with no arguments.
 
 ### RGBA color channel - `scope.red`, `scope.green`, `scope.blue`, `scope.alpha`, `scope.r`, `scope.g`, `scope.b`, `scope.a`
 ```js
