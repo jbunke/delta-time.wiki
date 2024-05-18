@@ -41,7 +41,7 @@ helperC(image img) {
     img.dot(#ff0000, 0, 0);
 }
 ```
-Note that `helperA()` and `helperB()` are written in the single expression function shorthand, but could equally be defined with complex function bodies consisting of a single `return` statement. `helperC` however, while consisting of a single statement, is not solely comprised of a **`return` statement**, so the shorthand syntax cannot be used.
+Note that `helperA()` and `helperB()` are written in the single expression function shorthand, but could equally be defined with complex function bodies consisting of a single `return` statement. `helperC()` however, while consisting of a single statement, is not solely comprised of a **`return` statement**, so the shorthand syntax cannot be used.
 
 ## Helper functions as expressions
 We will refer to the following helper function in subsequent examples:
