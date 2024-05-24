@@ -52,20 +52,11 @@ stat
 | if_stat                                   // if statement
 | var_def ';'                               // variable definition statement
 | assignment ';'                            // assignment statement
-| return_stat                               // return statement
-// SCOPED NATIVE FUNCTION STATEMENTS
-| col=expr '.add(' elem=expr (',' index=expr)? ');'                                                   // add to collection
-| col=expr '.remove(' arg=expr ');'                                                                   // remove from collection
-| map=expr '.define(' key=expr ',' val=expr ');'                                                      // define map entry = Map::put in Java
-| canvas=expr '.draw(' img=expr ',' x=expr ',' y=expr ');'                                            // draw image onto canvas
-| canvas=expr '.dot(' col=expr ',' x=expr ',' y=expr ');'                                             // set single pixel color
-| canvas=expr '.line(' col=expr ',' breadth=expr ',' x1=expr ',' y1=expr ',' x2=expr ',' y2=expr ');' // draw line
-| canvas=expr '.fill(' col=expr ',' x=expr ',' y=expr ',' w=expr ',' h=expr ');'                      // fill rectangle
-// EXTENSION FUNCTION STATEMENTS
-| path args ';'
+| 'return' expr? ';'                        // return statement
+| expr subident args ';'                    // scoped function call statement
+| ident args ';'                            // function call statement
+| namespace args ';'                        // extension function call statement
 ;
-
-return_stat: 'return' expr? ';';
 
 loop_stat
 : while_def body                            // while loop
@@ -74,73 +65,44 @@ loop_stat
 | 'do' body while_def ';'                   // do while loop
 ;
 
-iteration_def: 'for(' declaration 'in' expr ')';
+iteration_def: 'for' '(' declaration 'in' expr ')';
 
-while_def: 'while(' expr ')';
+while_def: 'while' '(' expr ')';
 
-for_def: 'for(' var_init ';' expr ';' assignment ')';
+for_def: 'for' '(' var_init ';' expr ';' assignment ')';
 
 if_stat: if_def ('else' if_def)* ('else' elseBody=body)?;
 
-if_def: 'if(' cond=expr ')' body;
+if_def: 'if' '(' cond=expr ')' body;
 
 expr
-: '(' expr ')'                                                         // nested expression
-// SCOPED NATIVE FUNCTION EXPRESSIONS
-| col=expr '.has' elem=expr ')'                                        // collection has element expression ≅ Collection::contains in Java
-| map=expr '.lookup(' elem=expr ')'                                    // map lookup expression = Map::get in Java
-| map=expr '.keys()'                                                   // map key set expression
-| c=expr '.' op=(RED | GREEN | BLUE | ALPHA)                           // color channel expression
-| img=expr '.section(' x=expr ',' y=expr ',' w=expr ',' h=expr ')'     // image section expression
-| img=expr '.pixel(' x=expr ',' y=expr ')'                             // color at pixel expression
-| expr '.' op=(WIDTH | HEIGHT)                                         // image bound expression
-| string=expr '.at(' index=expr ')'                                    // character at index expression
-| string=expr '.sub(' beg=expr ',' end=expr ')'                        // substring expression
-// GLOBAL NATIVE FUNCTION EXPRESSIONS
-| 'abs(' expr ')'                                                      // returns the absolute value (magnitude) of an int or float expression
-| 'min(' expr ')'                                                      // returns the minimum of a collection (array, list or set) of int or float values
-| 'min(' a=expr ',' b=expr ')'                                         // returns the minimum of two int or float values
-| 'max(' expr ')'                                                      // returns the maximum of a collection (array, list or set) of int or float values
-| 'max(' a=expr ',' b=expr ')'                                         // returns the maximum of two int or float values
-| 'clamp(' min=expr ',' val=expr ',' max=expr ')'                      // clamp(min_v, v, max_v) <=> min(max(min_v, v), max_v)
-| 'rand()'                                                             // returns a random float 0.0 <= f < 1.0
-| 'rand(' min=expr ',' max=expr ')'                                    // random range expression; min is inclusive, max is exclusive
-| 'prob(' expr ')'                                                     // probability expression - prob(p) returns true iff a random float 0.0 <= f < 1.0 is less than p
-| 'flip_coin()'                                                        // flip coin expression - flip_coin() <=> prob(0.5)
-| 'flip_coin(' t=expr ',' f=expr ')'                                   // shorthand syntax - flip_coin(a, b) <=> flip_coin() ? a : b
-| 'from(' expr ')'                                                     // image from file path expression
-| 'blank(' width=expr ',' height=expr ')'                              // new image of bounds expression
-| 'tex_col_repl(' texture=expr ',' lookup=expr ',' replace=expr ')'    // texture color replace expression
-| 'gen_lookup(' source=expr ',' vert=expr ')'                          // generate lookup texture expression
-| 'rgb(' r=expr ',' g=expr ',' b=expr ')'                              // RGB color expression
-| 'rgba(' r=expr ',' g=expr ',' b=expr ',' a=expr ')'                  // RGBA color expression
-// FUNCTION POINTER CALL EXPRESSION
-| func=expr '.call' args                                               // function pointer call
+: '(' expr ')'                              // nested expression
+| ident args                                // function call expression
+| namespace args                            // extension function call expression
+| '::' ident                                // function pointer expression
+| expr subident args                        // scoped function call expression
+| expr subident                             // property expression
 // OPERATIONS
-| op=('-' | '!' | '#|') expr                                           // unary operation
-| '(' type ')' expr                                                    // cast expression
-| a=expr op=('+' | '-') b=expr                                         // additive operation
-| a=expr op=('*' | '/' | '%') b=expr                                   // multiplicative operation
-| a=expr '^' b=expr                                                    // exponentiation operation
-| a=expr op=('==' | '!=' | '>' | '<' | '>=' | '<=') b=expr             // comparison operation
-| a=expr op=('||' | '&&') b=expr                                       // logical binary operation
-| cond=expr '?' if=expr ':' else=expr                                  // ternary expression
+| op=('-' | '!' | '#|') expr                // unary operation
+| '(' type ')' expr                         // cast expression
+| a=expr op=('+' | '-') b=expr              // additive operation
+| a=expr op=('*' | '/' | '%') b=expr        // multiplicative operation
+| a=expr '^' b=expr                         // exponentiation operation
+| a=expr op=('==' | '!=' | '>' | '<' | '>=' | '<=') b=expr        // comparison operation
+| a=expr op=('||' | '&&') b=expr            // logical binary operation
+| cond=expr '?' if=expr ':' else=expr       // ternary expression
 // EXPLICIT DATA STRUCTURE DEFINITIONS
-| '{' k_v_pairs '}'                                                    // explicit map expression
-| '[' expr (',' expr)* ']'                                             // explicit array expression
-| '<' expr (',' expr)* '>'                                             // explicit list expression
-| '{' expr (',' expr)* '}'                                             // explicit set expression
+| '{' k_v_pairs '}'                         // explicit map expression
+| '[' expr (',' expr)* ']'                  // explicit array expression
+| '<' expr (',' expr)* '>'                  // explicit list expression
+| '{' expr (',' expr)* '}'                  // explicit set expression
 // NEW/EMPTY DATA STRUCTURE DEFINITIONS
-| 'new' type '[' expr ']'                                              // new array expression
-| 'new' type '<>'                                                      // new list expression
-| 'new' type '{}'                                                      // new set expression
-| 'new{' kt=type ':' vt=type '}'                                       // new map expression
-// MISCELLANEOUS
-| ident args                                                           // function call expression
-| '::' ident                                                           // function reference
-| path args                                                            // extension function call expression
-| assignable                                                           // assignable expression
-| literal                                                              // literal expression
+| 'new' type '[' expr ']'                   // new array expression
+| 'new' type '<>'                           // new list expression
+| 'new' type '{}'                           // new set expression
+| 'new{' kt=type ':' vt=type '}'            // new map expression
+| assignable                                // assignable expression
+| literal                                   // literal expression
 ;
 
 RED: 'red' | 'r';
@@ -184,11 +146,13 @@ assignable
 
 ident: IDENTIFIER;
 
+subident: '.' ident;
+
+namespace: '$' ident subident;
+
 IDENTIFIER: LEADING TRAILING*;
 LEADING: '_' | 'A'..'Z' | 'a'..'z';
 TRAILING: LEADING | '0'..'9';
-
-path: '$' IDENTIFIER ('.' IDENTIFIER)*;
 
 literal
 : '"' ... '"'                               // conventional string literal with support for escape chars '\n' - new line, '\\' - backslash, '\t' - tab, '\"' - double quotes and '\'' - single quotes
