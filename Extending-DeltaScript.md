@@ -1,3 +1,6 @@
+<!-- TODO: update -->
+**Note: This page is outdated. Please ignore its contents until this note has been removed. Thank you.**
+
 _DeltaScript_ was designed to be easily extensible in three ways: 1) **adding additional base types**, 2) **defining additional native void functions** and 3) **defining additional native functions that return values**.
 
 ## Extension parser rules
