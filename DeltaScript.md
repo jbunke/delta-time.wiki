@@ -60,17 +60,17 @@ The following is an example of an automation script written for [_Stipple Effect
 
 ```js
 () {
-    $set_side_mask([2, 2, 2, 2, 2, 2, 2, 2]);                                               // 1
+    $SE.set_side_mask([2, 2, 2, 2, 2, 2, 2, 2]);                                                     // 1
     
-    ~ project p = $get_project();
+    ~ project p = $SE.get_project();
 
-    ~ int[]{} sel = $get_selection(p);                                                      // 2
-    ~ int[]{} ol = flip_coin($outline(sel, $get_side_mask()), $single_outline(sel, 3));     // 3
+    ~ int[]{} sel = p.get_selection();                                                               // 2
+    ~ int[]{} ol = flip_coin($SE.outline(sel, $SE.get_side_mask()), $SE.single_outline(sel, 3));     // 3
 
     for (~ int[] coord in ol)
-        sel.add(coord);                                                                     // 4
+        sel.add(coord);                                                                              // 4
     
-    $set_selection(p, sel);                                                                 // 5
+    p.set_selection(sel);                                                                            // 5
 }
 ```
 What this script does:
