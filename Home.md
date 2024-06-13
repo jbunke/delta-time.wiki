@@ -18,4 +18,4 @@ _Delta Time_ is a Java framework that I use to develop GUI applications and game
 * Changelog
 * Roadmap
 * Documentation
-* [DeltaScript - original extensible scripting language designed for use in _Delta Time_ applications](../DeltaScript)
+* [DeltaScript - original extensible scripting language designed for use in _Delta Time_ applications](DeltaScript)
