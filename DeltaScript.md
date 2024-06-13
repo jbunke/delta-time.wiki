@@ -56,7 +56,7 @@ This script notably makes use of the `#|` (length/size) operator. This unary ope
 The _DeltaScript_ parser and interpreter facilitate three types of extensions: 1) **types**, 2) **function call statements**, and 3) **function call expressions**.
 
 ### Example
-The following is an example of an automation script written for [_Stipple Effect_](https://github.com/jbunke/stipple-effect), my pixel art editor. _Stipple Effect_ is built on _Delta Time_ and uses its own extension dialect of _DeltaScript_ to allow for user scripting. The dialect defines the types `project` and `layer`, and has numerous function extension bindings for application actions (calls beginning with `$`).
+The following is an example of an automation script written for [_Stipple Effect_](https://github.com/jbunke/stipple-effect), my pixel art editor. _Stipple Effect_ is built on _Delta Time_ and uses its own extension dialect of _DeltaScript_ to allow for user scripting. The dialect defines the types `project` and `layer`, and has numerous function extension bindings for application actions (functions called on the namespace `$SE`).
 
 ```js
 () {
