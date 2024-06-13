@@ -1,5 +1,7 @@
 **(Under construction)**
 
+## About
+
 _Delta Time_ is a Java framework that I use to develop GUI applications and games. It consists of a core library that can be extended with optional, independent modules for particular development niches. _Delta Time_ includes utilities for:
 * Text rendering
 * Scripting
@@ -14,7 +16,6 @@ _Delta Time_ is a Java framework that I use to develop GUI applications and game
 * ... and much more!
 
 ### More info:
-* About
 * Changelog
 * Roadmap
 * Documentation
