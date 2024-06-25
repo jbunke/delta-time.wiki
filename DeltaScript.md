@@ -39,7 +39,7 @@ The script also makes use of the single-expression function body shorthand synta
 The following script takes an array of strings and concatenates them together as words in a sentence. An empty array will return the empty string.
 ```js
 (~ string[] words -> string) {
-    ~ string sentence = "";
+    string sentence = "";
 
     for (int i = 0; i < #| words, i++) {
         sentence += words[i];
